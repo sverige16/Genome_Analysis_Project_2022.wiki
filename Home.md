@@ -45,11 +45,29 @@ It also means I need to plan my time to work on project parts in parallel. For e
 
 ## Data Management
 
-The following list is an example of 
+The following list is an example of my working directory:
 1. Analysis
-  * Pre-Processing
-    *
+  * RNA Pre-Processing
+> Trimming Software
+> Fastqc_raw
+> Fastqc_trim 
+  * Genome Assembly
+  * Structural Annotation
+  * Synteny Comparison
+  * Mapping and Aligning RNA
+  * Differential Expression
 2. Code
+  * RNA Pre-Processing
+  * Genome Assembly
+  * Structural Annotation
+  * Synteny Comparison
+  * Mapping and Aligning RNA
+  * Differential Expression
 3. Data
-
-
+  * RNA Expression Data
+> Metadata
+> Raw Data
+> Trimmed data
+  * Genomic Data
+> Metadata
+> PacBio Long Reads
