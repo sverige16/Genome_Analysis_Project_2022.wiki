@@ -23,7 +23,10 @@ The following figure shows the suggested workflow for the analysis done in the p
 Blue represents the software used.
 Orange shows the amount of time it takes to run the program.
 
+
 ### Time Bottlenecks
-From the figure 
+From the figure, it is clear that certain steps take a long time to process. For example, genome assembly and differential expression analysis take 8+ hours. This means that it is important to schedule running these programs during periods when where I have time to wait for the results. For example, sending it in before I go to bed, and checking the results when I wake up, make some edits if necessary and sending it in again as quickly as possible to try to minimize turnaround time.
+
+It also means I need to plan my time to work on project parts in parallel. For example, while waiting on the results of the genome analysis assembly, I can simultaneously work on RNA trimming.
 
 ## Data Management
