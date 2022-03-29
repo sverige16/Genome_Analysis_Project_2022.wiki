@@ -65,9 +65,9 @@ The following list is an example of my working directory:
   * Differential Expression
 3. Data
   * RNA Expression Data
-> Metadata
-> Raw Data
-> Trimmed data
+> Metadata  
+> Raw Data  
+> Trimmed data  
   * Genomic Data
-> Metadata
-> PacBio Long Reads
+> Metadata  
+> PacBio Long Reads  
