@@ -48,9 +48,9 @@ It also means I need to plan my time to work on project parts in parallel. For e
 The following list is an example of my working directory:
 1. Analysis
   * RNA Pre-Processing
-> Trimming Software
-> Fastqc_raw
-> Fastqc_trim 
+> Trimming Software  
+> Fastqc_raw  
+> Fastqc_trim   
   * Genome Assembly
   * Structural Annotation
   * Synteny Comparison
