@@ -1,9 +1,23 @@
-### Welcome to the Genome_Analysis_Project_2022 wiki!
+# Welcome to the Genome_Analysis_Project_2022 wiki!
 
-Timeline
+## Goals:
 
-Project Workflow
+## Timeline
 
-Schedule/ Timeline of Major Events
+| Completion Date | Task |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
 
-Data
+
+## Project Workflow
+
+
+## Data Management
