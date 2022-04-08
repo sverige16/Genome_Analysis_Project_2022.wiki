@@ -47,18 +47,20 @@ It also means I need to plan my time to work on project parts in parallel. For e
 
 The following list is an example of my working directory:
 1. Analysis
-  * RNA Pre-Processing
-> Trimming Software  
-> Fastqc_raw  
-> Fastqc_trim   
-  * Genome Assembly
+  * RNA Trimming
+> Trimming Software (the trimmed reads that come from applying trimmomatic to raw reads)
+> Fastqc_raw (results from FastQC before trimming)
+> Fastqc_trim (results from FastQC after trimming)  
+  * Genome Assembly (results from Canu)
   * Structural Annotation
   * Synteny Comparison
   * Mapping and Aligning RNA
   * Differential Expression
-2. Code
-  * RNA Pre-Processing
-  * Genome Assembly
+2. Code (Where all of the scripts used to for the various stages in the workflow.) 
+  * FastQC before trimming
+  * RNA trimming (using Trimmomatic)
+  * Genome Assembly (using Canu)
+  * FastQC after trimming
   * Structural Annotation
   * Synteny Comparison
   * Mapping and Aligning RNA
