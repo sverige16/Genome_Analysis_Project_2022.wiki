@@ -1,5 +1,7 @@
 # Welcome to the Genome_Analysis_Project_2022 wiki!
 
+## Background:
+
 ## Goal:
 To recreate some of the experimental results done in Christel S, Herold M, Bellenberg S, El Hajjami M, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi- omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species _Leptospirillum ferriphilum_T. Appl Environ Microbiol 84:e02091-17. https://doi.org/10.1128/AEM.02091-17. This includes:
 1. Assembling the genome of _L.ferriphilum_ using PacBio long-read sequencing.
@@ -44,31 +46,35 @@ It also means I need to plan my time to work on project parts in parallel. For e
 | Structural and functional annotation  | Differential Gene expression |
 
 ## Data Management
-
-The following list is an example of my working directory:
-1. Results
-  * FastQC Pre-Trimmed
-> Trimming Software  
-> Fastqc_raw  
-> Fastqc_trim   
+The following list is approximately how I will organize my working directory:
+1. Output of data
+  * FastQC Pre - Trimmed
+>  html file that may be viewed of the RNA reads we sent in
   * FastQC Post - Trimmed
+>  html file that may be viewed of the RNA reads we sent in
+  * Genome Assembly 
+> canu.contigs.fasta
+> canu.unassembled.fasta are the reads that could not be assembled.
+> canu.correctedReads.fasta.gz are the corrected Pacbio reads that were used in the assembly.
+> canu.contigs.gfa 
   * Structural Annotation
   * Synteny Comparison
   * Mapping and Aligning RNA
   * Differential Expression
-2. Code
-  * FastQC_Raw_Reads
-  * FastQC_Trimmed_Reads
+2. Code: This is where all of the batch scripts running the different jobs will be located as I run the various methods. The name of the script will have the following form: what it does, followed by the software it uses.
+  * Visualizing_Raw_Reads_FASTQC
+  * Visualizing_Trimmed_Reads_FASTQC
+  * Trimming_Trimmomatic
   * Genome_Assembly_Canu
   * Structural_Annotation
   * Synteny Comparison
   * Mapping and Aligning RNA
   * Differential Expression
-3. Data
+3. Original Data (This is where the resulting data files of the various inputs will be located). It will not be copied to and from GitHub, since the files are so large)
   * RNA Expression Data
 > Metadata  
 > Raw Data  
-> Trimmed data  
+> Trimmed data (will not be used. We are using Trimmomatic to convert untrimmed reads to trimmed reads)
   * Genomic Data
 > Metadata  
 > PacBio Long Reads  
