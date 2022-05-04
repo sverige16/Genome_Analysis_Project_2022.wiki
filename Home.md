@@ -2,15 +2,20 @@
 
 ## Background:
 
+ The _Leptospirillum_ genus is composed of bacterial species that are chemolithotrophic, acidophilic and Gram-negative. To handle these harsh environments, these species have developed several metabolic mechanisms, such as proton pumps. Knowledge about the genomic architecture that characterizes this genus and how species within this genus obtain energy fixate nitrogen still lags behind that of other acidophiles.
+ _Leptospirillum_ _ferriphilum_ is a species that is found sulfide mineral-containing environments. It can oxidize ferrous ions (Fe 2+) to ferric ion (Fe 3+), which makes it an organism of interest for biomining, in which microorganisms are used to extract metals from waste by generating soluble compounds. Currently, _L.ferriphilum_ is used to recover gold and copper. However, difficulties with cell attachment and biofilm attachment have led to slow bioleaching rates.
+  In order to improve _L.ferriphilum_ for industrial contexts, a better understanding of the genes responsible for bacterial processes was needed. Christel S. et.al used metagenome-assembled genomes to not only create a complete, closed genome for _L.ferriphilum_, but also characterize many of the important metabolic functions through gene characterization.
+
 ## Goal:
-To recreate some of the experimental results done in Christel S, Herold M, Bellenberg S, El Hajjami M, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi- omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species _Leptospirillum ferriphilum_T. Appl Environ Microbiol 84:e02091-17. https://doi.org/10.1128/AEM.02091-17. This includes:
+The goal of this project is to recreate some of the experimental results done in Christel S, Herold M, Bellenberg S, El Hajjami M, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi- omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species _Leptospirillum ferriphilum_T. Appl Environ Microbiol 84:e02091-17. https://doi.org/10.1128/AEM.02091-17. This includes:
 1. Assembling the genome of _L.ferriphilum_ using PacBio long-read sequencing.
 2. Characterizing the expression behaviors in continuous culture and batch bioleaching
 3. Assessing synteny between the assembled genome and other related genomes.
 
 ## Why It Matters
 
-Chacterizing the metabolic systems by using a fully functionally annotated genome can inform future industrial applications related to using _L. ferriphilum_ in bioleaching.
+1. Characterizing the metabolic systems by using a fully functionally annotated genome can inform future industrial applications related to using _L. ferriphilum_ in bioleaching. Underlying expression levels could lead to optimizations of the biomining process, making it more lucrative and efficient.
+2. Completely annotating a bacterial genome in order to regulate its behavior is an important proof of concept for other bacteria that scientists would be interested in regulating for the betterment of society, such as antibiotic resistance mechanisms.
 
 ## Timeline
 
