@@ -2,9 +2,14 @@
 
 ## Background:
 
- The _Leptospirillum_ genus is composed of bacterial species that are chemolithotrophic, acidophilic and Gram-negative. To handle these harsh environments, these species have developed several metabolic mechanisms, such as proton pumps. Knowledge about the genomic architecture that characterizes this genus and how species within this genus obtain energy fixate nitrogen still lags behind that of other acidophiles.
- _Leptospirillum_ _ferriphilum_ is a species that is found sulfide mineral-containing environments. It can oxidize ferrous ions (Fe 2+) to ferric ion (Fe 3+), which makes it an organism of interest for biomining, in which microorganisms are used to extract metals from waste by generating soluble compounds. Currently, _L.ferriphilum_ is used to recover gold and copper. However, difficulties with cell attachment and biofilm attachment have led to slow bioleaching rates.
-  In order to improve _L.ferriphilum_ for industrial contexts, a better understanding of the genes responsible for bacterial processes was needed. Christel S. et.al used metagenome-assembled genomes to not only create a complete, closed genome for _L.ferriphilum_, but also characterize many of the important metabolic functions through gene characterization.
+ The _Leptospirillum_ genus is composed of bacterial species that are chemolithotrophic, acidophilic and Gram-negative. To handle these harsh environments in which they have evolved to live in, these species have developed several metabolic mechanisms, such as proton pumps. Knowledge about the genomic architecture that characterized this genus and how species within this genus obtained energy or fixated nitrogens lagged behind that of other acidophiles.
+
+ _Leptospirillum_ _ferriphilum_ is a species that is found sulfide mineral-containing environments. It can oxidize ferrous ions (Fe 2+) to ferric ion (Fe 3+), which makes it an organism of interest for biomining, in which microorganisms are used to extract metals from waste by generating soluble compounds. Currently, _L.ferriphilum_ is used to recover gold and copper. However, difficulties with cell attachment and biofilm creation have led to slow bioleaching rates.
+
+  In order to improve _L.ferriphilum_ in industrial contexts, a better understanding of the genes responsible for bacterial processes was needed. Christel S. _et.al_ used metagenome-assembled genomes to not only create a complete, closed genome for _L.ferriphilum_, but also characterized many its most important metabolic functions, including the genes important for the biomining of chalcopyrite, a copper iron mineral.*
+
+* All information taken from 
+Christel S, Herold M, Bellenberg S, El Hajjami M, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi- omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species _Leptospirillum ferriphilum_T. Appl Environ Microbiol 84:e02091-17. https://doi.org/10.1128/AEM.02091-17.
 
 ## Goal:
 The goal of this project is to recreate some of the experimental results done in Christel S, Herold M, Bellenberg S, El Hajjami M, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi- omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species _Leptospirillum ferriphilum_T. Appl Environ Microbiol 84:e02091-17. https://doi.org/10.1128/AEM.02091-17. This includes:
