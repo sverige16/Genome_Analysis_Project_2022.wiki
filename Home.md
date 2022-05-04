@@ -54,14 +54,9 @@ The following are examples of how folders that contain the results from my speci
   * PostFastQC_123456  
 > Will have an html file and zip file for each read that has been trimmed by Trimmomatic the step before.
 2. Code: This is where all of the batch scripts that I ran for the different jobs will be located. The name of the script will have the following form: WhatTheScriptDoes_TheSoftwareItUses. Below are examples of how some of these were named.
-  * Visualizing_Raw_Reads_FASTQC
-  * Visualizing_Trimmed_Reads_FASTQC
-  * Trimming_Trimmomatic
-  * Genome_Assembly_Canu
-  * Structural_Annotation
-  * Synteny Comparison
-  * Mapping and Aligning RNA
-  * Differential Expression
+  * RNA_PostProcessing_FastQC
+  * RNA_Preprocessing_FastQC
+  * Synteny_Comparison_blastn 
 3. Data: This is where all of the original data files from the experiment whose experiment we are replicating + external reference genome for synteny will be located. This folder will not be copied to and from GitHub, since the files are too big. 
   * RNA Expression Data
 > Raw Data  
