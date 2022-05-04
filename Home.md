@@ -34,16 +34,15 @@ Orange shows the amount of time it takes to run the program.
 ![](https://github.com/sverige16/Genome_Analysis_Project_2022/blob/main/project_planning/Updated_May4_Workflow_Chart.jpg)
 
 ### Time Bottlenecks
-From the figure, it is clear that certain steps take a long time to process. For example, genome assembly and differential expression analysis take 8+ hours. This means that it is important to schedule running these programs during periods when where I have time to wait for the results. For example, sending it in before I go to bed, and checking the results when I wake up, make some edits if necessary and sending it in again as quickly as possible to try to minimize turnaround time. It is also important to plan to test code when we have first priority to the cores 
+From the figure, it is clear that certain steps take a long time to process. For example, genome assembly and differential expression analysis take 8+ hours. This means that it is important to schedule running these programs during periods when where I have time to wait for the results. For example, sending it in before I go to bed, and checking the results when I wake up, make some edits if necessary and sending it in again as quickly as possible to try to minimize turnaround time. It is also important to plan to test code when we have first priority to the cores.
 
-It also means I need to plan my time to work on project parts in parallel. For example, while waiting on the results of the genome analysis assembly, I can simultaneously work on RNA trimming. The table below shows some of the tasks that will be done simultaneously as I work on the project.
+I need to plan my time to work on project parts in parallel. For example, while waiting on the results of the genome analysis assembly, I can simultaneously work on RNA trimming. The table below shows some of the tasks that will be done simultaneously as I work on the project.
 
 | First Task | Second Task |
 | ------------- | ------------- |
 | Genome Assembly | RNA Trimming |
-| Structural Genome Annotation | Mapping/Aligning RNA onto Assembled Genome |
-| Mapping and Aligning RNA  | Synteny comparison|
-| Structural and functional annotation  | Differential Gene expression |
+| Synteny | Mapping/Aligning RNA onto Assembled Genome |
+
 
 ## Data Management
 The following list is approximately how I will organize my working directory:
