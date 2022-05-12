@@ -52,13 +52,20 @@ Scaffold: consists of sequences separated by gaps of known length. Each sequence
 https://en.wikipedia.org/wiki/Scaffolding_(bioinformatics)
 
 ### -  What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer? 
-K-mers are substrings of the DNA sequence
+K-mers are substrings of the DNA sequence. In DNA Assembly, sequencing technology such as Illumina reads the sequence of interest in small framgent. The goal is to then reconstruct the whole sequence from these fragments, while also taking into account read errors and read misses. K-mers are used for the construction of De Bruijn graphs, which is the tool used for this reconstruction. 
+
+Deciding what k-mer to use is therefor important to optimize the De Bruijn graph generator. The following table shows some of the benefits and problems of using larger versus smaller k-mers.
 
 
  | K-Mer Length| Drawbacks | Benefits
 | ------------- | ------------- |-----------|
-|Short K-Mers | ladk;alds| Compulsory Computer Lab |
-|Long K -Mers | April 19th  | Genome Assembly and Genome Annotated completed  |
+|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat region.   2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system. 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
+|Long K -Mers |1. 2. Larger k-mer increase risk that it will no
+
+ This is due to larger k-mers increasing the risk that it will not overlap with another k-mer by k − 1 {\displaystyle k-1} k-1.  
+
+
+|1. Alleviates problem with small repeat region, since k-mer will include both repeat and non-repeat regions. 2.  |
 
 
 https://en.wikipedia.org/wiki/K-mer
