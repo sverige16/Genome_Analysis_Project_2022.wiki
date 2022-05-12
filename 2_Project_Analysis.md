@@ -4,7 +4,9 @@
 From the slurm file, we can see that the Trimmomatic software very rarely dropped an entire paired end read (Less than 0.5% of the time). However, some reads fared better than others. The sequencing reads in ERR2036632_1 much fewer reads that were both forward and reverse reads were not removed.
 
 ### -  How can this affect your future analyses and results? 
+The purpose of trimming reads is to remove adapter sequences and base pairs where the quality is so low that it cannot be relied upon as a reliable base pair. How trimming effects downstream analyses and results is not entirely clear. However, in general trimming reduces the number of reads, which can in turn effect the quantification of reads counts during mapping for example. This could change what genes appear to be expressed more or less often in a given environment. Research shows that trimming does result in more mappable reads, which makes sense given that low quality bases that could affect mapping are removed.
 
+https://www.basepairtech.com/blog/trimming-for-rna-seq-data/
 
 ### -  How is the quality of your data after trimming? 
 We can see the several improvements in the data quality after trimming, as seen in the improvements of the pre-trimmed and post-trimmed FASTQC files. Two examples are the following
@@ -18,7 +20,6 @@ After trimming, we see that no adapter sequences can be found in our reads.
 2. Per base sequence quality
 This metric is a box-and-whisker plot. Each box and whisker is a quality scoring statistic in which an average quality score is given for each position along all the reads in the file. The yellow box represents the inner-quartile range for 25th to 75th percentile, the upper and lower whiskers represent the 10th and 90th percentile scores while the blue line represents the mean score.
  
-
 
 Before trimming, we can see that per base quality is quite low for the later positions in the sequences. These are positions in reads that are candidates for being trimmed.
 ![250F19C5-96E3-4736-9FAD-66A249FC2574](https://user-images.githubusercontent.com/83953136/168157032-2cd935c6-739b-4c74-b352-5d3140848903.jpeg)
@@ -41,10 +42,10 @@ http://www.usadellab.org/cms/?page=trimmomatic
 To think about: 
 ###   -  What is the structure of a FASTQ file? 
  Generally has a uniform structure with four lines per sequence
- Line 1: begins with '@' symbol, followed by sequence ID and perhaps a description
- Line 2: actual sequencing letters
- Line 3: begins with '+' symbol, may have sequence ID and description again
- Line 4: Provides the quality score values from the sequence in line 2. 
+*  Line 1: begins with '@' symbol, followed by sequence ID and perhaps a description
+*  Line 2: actual sequencing letters
+*  Line 3: begins with '+' symbol, may have sequence ID and description again
+*  Line 4: Provides the quality score values from the sequence in line 2. 
 
 # INSERT EXAMPLE FROM MINE
 https://en.wikipedia.org/wiki/FASTQ_format
