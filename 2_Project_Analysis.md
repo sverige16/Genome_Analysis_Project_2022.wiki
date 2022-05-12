@@ -55,10 +55,10 @@ https://en.wikipedia.org/wiki/Scaffolding_(bioinformatics)
 K-mers are substrings of the DNA sequence
 
 
- | Benefits | Drawbacks |
-| ------------- | ------------- |
-|Short K-Mers | April 4th  | Compulsory Computer Lab |
-|Long K -Mers| April 19th  | Genome Assembly and Genome Annotated completed  |
+ | K-Mer Length| Drawbacks | Benefits
+| ------------- | ------------- |-----------|
+|Short K-Mers | ladk;alds| Compulsory Computer Lab |
+|Long K -Mers | April 19th  | Genome Assembly and Genome Annotated completed  |
 
 
 https://en.wikipedia.org/wiki/K-mer
