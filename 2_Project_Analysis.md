@@ -59,7 +59,9 @@ Deciding what k-mer to use is therefor important to optimize the De Bruijn graph
 
  | K-Mer Length| Drawbacks | Benefits
 | ------------- | ------------- |-----------|
-|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat region.   2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system. 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
+|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat region.  
+ 2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system.
+ 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
 |Long K -Mers |1. 2. Larger k-mer increase risk that it will no
 
  This is due to larger k-mers increasing the risk that it will not overlap with another k-mer by k − 1 {\displaystyle k-1} k-1.  
