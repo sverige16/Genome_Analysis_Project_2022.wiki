@@ -45,13 +45,17 @@ From  Pacific Biosciences Hybrid Assembly Practical
 
 ### -  What is the difference between a ‘contig’ and a ‘scaffold’? 
 Let us first define scaffold.
-Scaffold: consists of sequences separated by gaps of known length. Each sequence that is separated by this gap is a contig. That means that several contigs make up a scaffold. The following picture explains the relationship between a contig and scaffold:
+Scaffold: consists of sequences separated by gaps of known length. Each sequence that is separated by this gap is a contig. That means that several contigs make up a scaffold. The goal of a scaffold is to order and orient contigs. The following picture explains the relationship between a contig and scaffold:
 
-The sequences that are linked are typically contiguous sequences corresponding to read overlaps
 ![179ED281-FC00-4145-85B8-8B7A48090D83_4_5005_c](https://user-images.githubusercontent.com/83953136/168075934-a2def578-aaea-4246-8525-2c8402ea1957.jpeg)
 
+https://en.wikipedia.org/wiki/Scaffolding_(bioinformatics)
 
 ### -  What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer? 
+K-mers are substrings of the DNA sequence
+
+
+https://en.wikipedia.org/wiki/K-mer
 ### -  Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
  
 ### -  How different do different assemblers perform for the same data? 
