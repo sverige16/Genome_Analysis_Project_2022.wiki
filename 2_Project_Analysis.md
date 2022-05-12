@@ -2,7 +2,13 @@
 ### -  How many reads have been discarded after trimming? 
 ### -  How can this affect your future analyses and results? 
 ### -  How is the quality of your data after trimming? 
-### -  What do the LEADING, TRAILING and SLIDINGWINDOW options do? 
+### -  What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+When we use trimmomatic, there are certain paramaeters that we can define that is supposed to help improve the quality of the trimmed reads.
+
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10: A fasta file (TrueSeq3-PE.fa) is given with the sequence of adapters to be removed.
+LEADING: Removes all bases with low quality (specified by number following LEADING) or N bases at the beginning of the sequence. 
+TRAILING: Similar to sequence, except removing all low quality or N bases at the end of a read.
+SLIDINGWINDOW: For the example SLIDINGWINDOW:4:15, a sliding window is used to scan a 4 base window. If the quality of the score is below a certain threshold (say 15), base is removed.  
 
 # Trimmomatic
 To think about: 
