@@ -1,7 +1,34 @@
 # Trimmomatic
 ### -  How many reads have been discarded after trimming? 
+<img width="1425" alt="Screen Shot 2022-05-12 at 8 45 44 PM" src="https://user-images.githubusercontent.com/83953136/168147060-e7703363-af75-4e38-9415-cb144148e544.png">
+From the slurm file, we can see that the Trimmomatic software very rarely dropped an entire paired end read (Less than 0.5% of the time). However, some reads fared better than others. The sequencing reads in ERR2036632_1 much fewer reads that were both forward and reverse reads were not removed.
+
 ### -  How can this affect your future analyses and results? 
+
+
 ### -  How is the quality of your data after trimming? 
+We can see the several improvements in the data quality after trimming, as seen in the improvements of the pre-trimmed and post-trimmed FASTQC files. Two examples are the following
+1. Adapter content
+Below are two plots which show the cumulative fraction of reads where where the sequence library adapter sequence is identified at the indicated base position (for sample ERR2036629_1). 
+Before trimming we can see an increase in this the fraction of adapter sequence in reads, which is probably due to the fact that this is RNA-seq data and the sequence reads through to the adapter at the 3’ end of the read. 
+![C8E9218A-4028-4A88-84E1-EA214D7E3C00](https://user-images.githubusercontent.com/83953136/168154284-ea4919b2-c8fd-4c10-9525-cb98aff23b71.jpeg)
+After trimming, we see that no adapter sequences can be found in our reads.
+![9B79FA25-6744-4D7E-9BD1-E3B54F577617](https://user-images.githubusercontent.com/83953136/168154381-8609d989-ea81-46f7-a3a1-a4e299a9c533.jpeg)
+
+2. Per base sequence quality
+This metric is a box-and-whisker plot. Each box and whisker is a quality scoring statistic in which an average quality score is given for each position along all the reads in the file. The yellow box represents the inner-quartile range for 25th to 75th percentile, the upper and lower whiskers represent the 10th and 90th percentile scores while the blue line represents the mean score.
+ 
+
+
+Before trimming, we can see that per base quality is quite low for the later positions in the sequences. These are positions in reads that are candidates for being trimmed.
+![250F19C5-96E3-4736-9FAD-66A249FC2574](https://user-images.githubusercontent.com/83953136/168157032-2cd935c6-739b-4c74-b352-5d3140848903.jpeg)
+
+After trimming, we can see that both the average base quality, 25th to 75th percentile and 10th and 90th percentiles are almost all above the quality score threshold of 20.
+
+![9DA9CEDC-2AFC-41AF-90EB-4983B42FA0C1](https://user-images.githubusercontent.com/83953136/168157310-9cc777be-ffab-4468-bb32-327ead905ad3.jpeg)
+
+
+Source: https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/
 ### -  What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 When we use trimmomatic, there are certain paramaeters that we can define that is supposed to help improve the quality of the trimmed reads.
 
@@ -26,13 +53,16 @@ Quality score values are represented by ASCII characters. A higher score means a
   !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ 
 
 ###   -  How is the quality of your data? 
+
 ###   -  What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
 
 # Canu: DNA assembly
 ### -  What information can you get from the plots and reports given by the assembler (if you get any)? 
 ### -  What intermediate steps generate informative output about the assembly? 
+
 ### -  How many contigs do you expect? How many do you obtain? 
-We expect no contigs because we are looking at bacteria. Bacteria tend to have a circular genome or plasmid and no chromosomes. Therefore, since theare are no gaps, we expect there to be one continuous contig.
+In an ideal world, I would expect no contigs because the genome of focus in this project is a bacteria with a circular genome, meaning no chromosomes. Therefore, since there are are no gaps, it in theory should be one continuous contig.
+
 ### -  What is the difference between a ‘contig’ and a ‘unitig’? 
 Let us first define the two terms:
 A contig consists of a set of reads, a layout that includes all the reads and leaves no gaps. In other words, it covers a contiguous interval, and is generally includes a multiple sequence alignment of the reads, and a consensus sequence. contigs consist of one or more unitigs. Note the consensus may contain (small) gaps spanned by reads even though the layout includes no (0X) gaps.
@@ -59,15 +89,10 @@ Deciding what k-mer to use is therefor important to optimize the De Bruijn graph
 
  | K-Mer Length| Drawbacks | Benefits
 | ------------- | ------------- |-----------|
-|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat region.  
- 2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system.
- 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
-|Long K -Mers |1. 2. Larger k-mer increase risk that it will no
+|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat regio 2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system. 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
+|Long K -Mers |1. Increases the number of edges in the De Bruijn graph, which increases requirement on memory storage. 2. Larger k-mer increases the risk that overlapping with another k-mer will not be by k -1.
 
- This is due to larger k-mers increasing the risk that it will not overlap with another k-mer by k − 1 {\displaystyle k-1} k-1.  
-
-
-|1. Alleviates problem with small repeat region, since k-mer will include both repeat and non-repeat regions. 2.  |
+|1. Alleviates problem with small repeat region, since k-mers will include both repeat and non-repeat regions. 2. Number of vertices in De Bruijn graph decreases, which helps with the genome assembly since there are less possible paths to traverse.
 
 
 https://en.wikipedia.org/wiki/K-mer
@@ -89,14 +114,21 @@ To think about:
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
+
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
+
 ### -  How can you evaluate the quality of the obtained functional annotation? 
+
 ### -  How comparable are the results obtained from two different structural annotation softwares? 
 
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
 To think about: 
-### -  How relevant is the output format that you choose? -  How do the resulting hits vary when you change the minimum e-value? 
+### -  How relevant is the output format that you choose?
+
+### -  How do the resulting hits vary when you change the minimum e-value? 
+
 ### -  How is the alignment score calculated? 
+
 ### -  How important is the number of threads when you blast against a database, or against a particular sequence? 
 
 # Mapping 
