@@ -55,7 +55,15 @@ https://en.wikipedia.org/wiki/Scaffolding_(bioinformatics)
 K-mers are substrings of the DNA sequence
 
 
+ | Benefits | Drawbacks |
+| ------------- | ------------- |
+|Short K-Mers | April 4th  | Compulsory Computer Lab |
+|Long K -Mers| April 19th  | Genome Assembly and Genome Annotated completed  |
+
+
 https://en.wikipedia.org/wiki/K-mer
+
+
 ### -  Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
  
 ### -  How different do different assemblers perform for the same data? 
