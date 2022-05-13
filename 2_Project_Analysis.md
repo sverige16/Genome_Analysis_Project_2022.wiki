@@ -52,13 +52,20 @@ https://en.wikipedia.org/wiki/FASTQ_format
 Quality score values are represented by ASCII characters. A higher score means a higher quality base pair. The following string are all of the ASCII characters ordered from left to right in increasing quality:
   !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ 
 
+Paired reads are identified by the fact that we have two FASTQ files with the same sequence ID number, but with two different endings in the file names. An example would be ERR2036629_1.fastq.gz and ERR2036629_2.fastq.gz. Therefore, two separate files will be assessed when running FastQC.
+
 ###   -  How is the quality of your data? 
 In general, the quality of the raw reads is quite good. Quality becomes at the ends of the reads, which is standard for Illumina sequencing, but this quality decrease below our acceptable quality threshold of Q = 20 happens at lower rate of sequence. 
 We can also use the number of reads completely dropped after trimming as a measurement of how bad the raw RNA-seq data was from the beginning. For all samples, the percentage of both reads being dropped was less than 0.5%, which is quite good.
 
-###   -  What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
-Achieving high sequence reads from RNA-seq data is challenging for several reasons. RNA degrades rapidly compared to DNA, which lowers the sequence quality and can result in less reads for RNA count quantification. It can also affect what biological conclusions we can draw about expression levels, especially if degradation is not uniform across all transcripts. There are also technical reasons that can be the reasons for our 
 https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html
+
+###   -  What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
+Achieving high sequence reads from RNA-seq data is challenging for several reasons. RNA degrades rapidly compared to DNA, which lowers the sequence quality and can result in less reads for RNA count quantification. It can also affect what biological conclusions we can draw about expression levels, especially if degradation is not uniform across all transcripts. There are also technical reasons that could generate the issues we observe in the data. The phenomenon of phasing in Illumina sequencing, when the blocker is not correctly removed after signal detection, is the reason why we see decreasing sequence quality over time. Since a new nucleotide cannot bind to this DNA fragment, the old nucleotide is detected one more time. The fluorescence signal will therefor not be as strong. The downstream effect will be that the fluorescence signal will differ from the synchronous signal of the other nucleotides for the sequencing. Several of these events simultaneously can result in a poor fluorescence signal, thus resulting in worse sequence quality at the later positions within the sequence.
+Poor reads without trimming could affect how well the reads map onto our assembled genome, since the nucleotides at the end of the sequence have a higher probability of being wrong. Trimming reads also have an impact on subsequent analyses, as previously discussed.
+
+https://www.ecseq.com/support/ngs/why-does-the-sequence-quality-decrease-over-the-read-in-illumina
+
 
 # Canu: DNA assembly
 ### -  What information can you get from the plots and reports given by the assembler (if you get any)? 
