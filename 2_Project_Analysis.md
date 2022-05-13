@@ -127,26 +127,31 @@ https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07227-0
  
 
 # QUAST Assembly Evaluation
-### -  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...) 
+### -  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50 %, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, we have a reference genome that we can compare with our assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then 
+
+http://quast.sourceforge.net/docs/manual.html 
 
 ### -  How does your assembly compare with the reference assembly? What can have caused the differences? 
 
 ### -  Why do you think your assembly is better/worse than the public one? 
 
 ### -  Is this expected? 
+
 ### -  Does that mean your assembly is bad? Why? 
 
 # Annotation (Prokka)
 To think about: 
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
+
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
+
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
 
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
 
-### -  How comparable are the results obtained from two different structural annotation softwares? 
 
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
 To think about: 
