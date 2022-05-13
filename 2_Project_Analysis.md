@@ -69,6 +69,8 @@ https://www.ecseq.com/support/ngs/why-does-the-sequence-quality-decrease-over-th
 
 # Canu: DNA assembly
 ### -  What information can you get from the plots and reports given by the assembler (if you get any)? 
+
+
 ### -  What intermediate steps generate informative output about the assembly? 
 
 ### -  How many contigs do you expect? How many do you obtain? 
@@ -101,9 +103,7 @@ Deciding what k-mer to use is therefor important to optimize the De Bruijn graph
  | K-Mer Length| Drawbacks | Benefits
 | ------------- | ------------- |-----------|
 |Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat regio 2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system. 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
-|Long K -Mers |1. Increases the number of edges in the De Bruijn graph, which increases requirement on memory storage. 2. Larger k-mer increases the risk that overlapping with another k-mer will not be by k -1.
-
-|1. Alleviates problem with small repeat region, since k-mers will include both repeat and non-repeat regions. 2. Number of vertices in De Bruijn graph decreases, which helps with the genome assembly since there are less possible paths to traverse.
+|Long K -Mers |1. Increases the number of edges in the De Bruijn graph, which increases requirement on memory storage. 2. Larger k-mer increases the risk that overlapping with another k-mer will not be by k -1.|1. Alleviates problem with small repeat region, since k-mers will include both repeat and non-repeat regions. 2. Number of vertices in De Bruijn graph decreases, which helps with the genome assembly since there are less possible paths to traverse.
 
 
 https://en.wikipedia.org/wiki/K-mer
