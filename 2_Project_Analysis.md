@@ -47,7 +47,6 @@ To think about:
 *  Line 3: begins with '+' symbol, may have sequence ID and description again
 *  Line 4: Provides the quality score values from the sequence in line 2. 
 
-# INSERT EXAMPLE FROM MINE
 https://en.wikipedia.org/wiki/FASTQ_format
 ###   -  How is the quality of the data stored in the FASTQ files? How are paired reads identified? 
 Quality score values are represented by ASCII characters. A higher score means a higher quality base pair. The following string are all of the ASCII characters ordered from left to right in increasing quality:
