@@ -190,7 +190,6 @@ During the second step of genome annotation using Prokka, gene sequences from th
 
 Generally, the expected percentage of 'hypothetical proteins' would be lower. However, we are assembling a genome that hasn't been well described before compared to other model organism like _E.coli_. Therefor, many of these hypothetical genes may not have been characterized and thus won't be found in curated databases that I blasted against. A possible solution that could improve this would be create my own database of genomes of related species and blast it also against these sequences. This would at increase the certainty that some of these 'hypothetical proteins' are CDS and not mistakes by Prokka.
 
-
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
@@ -198,13 +197,15 @@ We can compare it to a reference genome, like the Christel. et.al or other compl
 
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
 
+![Blast_visualization](https://user-images.githubusercontent.com/83953136/168444442-3fde6ab4-831b-4c69-9243-9ca7ea2dc9d9.png)
+
 ### -  How is the alignment score calculated? 
  The alignment score is calculated by using a substitution matrix like blosum62. For each base pair or amino acid, there exists for a match between the two sequences or a mismatch. If a mismatch occurs, this would be considered a substitution. Substitution happen more or less frequently depending on the base pair or amino acid that these can mismatch to. Likely substitutions have positive values, unlikely ones negative values. The more matches, the higher the score. Unlikely substitutions negatively affect the score. The more positive the score, the better the alignment.
 
 
 https://www.ncbi.nlm.nih.gov/books/NBK1734/
 
-### 
+
 
 # Mapping 
 To think about: 
@@ -225,7 +226,8 @@ ERR2036629      | ERR2036630   | ERR2036631
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
 
 # HTSeq
-### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+
+### How many counts would indicate that a gene is expressed?
 As long as a single count is present, the gene has expressed. There is no threshold on counts where a gene is considered to be expression. Essential genes can produce low transcript and still be considered essential. Count quantity does not necessarily determine the transcripts importance to survival. 
 
 # Expression Analyses 
@@ -244,6 +246,9 @@ Compared to published article, I get no significant results. These significant r
 The p-value will determines the number of genes that will have significant changes in differential expression. Thus, if we increase the p-value from 0.05 to 0.10, more genes will be considered to have significant differential expression, since we are lowering the threshold of acceptable certainty.
 
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
+No normalization step is needed before using DESeq. DESeq as part of its workflow a normalization step . In general, there are three factors why it is standard practice to normalize reads. The first is read gene length. The longer a read is, the more reads will be mapped onto a gene, even if the expression levels are the same. The second is sequencing depth. Higher sequencing depth can make it a appear that one sample has double the amount of expression compared to another, but this is because we have double the sequencing depth. The third is RNA composition. Some genes such rRNA genes can be very highly expressed. When dividing by the total read count, this can cause other genes to be less expressed, even though these genes have a similar expression pattern to sample without the production of RNA genes.
+
+https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html
 
 In order to investigate whether the proteins that showed changes in expression made sense based in the annotations hits I got via Prokka, I extracted the three genes that showed the biggest positive and negative Log2Fold changes after running DESeq2. The results of this can be seen in the table below.
 | Putative Gene Name      | Log2Fold Change    |Annotation        |
@@ -259,3 +264,6 @@ Although five out of the six proteins were hypothetical proteins, the gene with 
 
 https://en.wikipedia.org/wiki/Efflux_(microbiology)
 https://www.uniprot.org/uniprot/P38054
+
+
+### Discussion and Conclusion
