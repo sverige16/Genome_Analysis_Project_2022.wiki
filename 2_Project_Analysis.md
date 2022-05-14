@@ -236,10 +236,10 @@ My Genome Assembly         |
 
 Each gene is represented by a dot. The x-axis represents the average expression of the samples, while y-axis shows the log2 fold change the two different environments, continuous and mineral. Since the continuous samples were run first, the postive log2 fold are genes where genes in the mineral sample were more highly expressed compared to continuous examples, and a negative log2 fold value are genes where the opposite is true.
 
-Compared to published article, I get no 
+Compared to published article, I get no significant results. These significant results would be colored dots in the plot above, however all of them are grey. Although I have troubleshooted as to why this is, no clear explanation as to what the difference is. The graph is quite to those that my classmates produced.
 
 ### -  What effect and implications has the p-value selection in the expression results? 
-The p-value will determines the number of genes that will have significant changes in differential expression. Thus, if we increase the p-value from 0.05 to 0.10, more genes will be considered 
+The p-value will determines the number of genes that will have significant changes in differential expression. Thus, if we increase the p-value from 0.05 to 0.10, more genes will be considered to have significant differential expression, since we are lowering the threshold of acceptable certainty.
 ### -  What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant? 
 The q-value
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
@@ -255,4 +255,6 @@ In order to investigate whether the proteins that showed changes in expression m
 |JKPEAFBB_00009|-2.12|hypothetical protein|
 |JKPEAFBB_01975|-1.66|hypothetical protein|
 
-Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change was 
+Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change was an annotated protein sequence. According to Uniprot 
+
+https://www.uniprot.org/uniprot/P38054
