@@ -229,17 +229,23 @@ The first two replicates have very similar statistics in regards to mapped reads
 # Expression Analyses 
 To think about: 
 ### -  If your expression results differ from those in the published article, why could it be? 
-B
+Below is my plotMA graph of my HTSeq output, which provides an overview of the expression data. 
 My Genome Assembly         |
 :-------------------------:|
 ![DB77F48D-A9F9-496E-B516-7AAEEBE632E4](https://user-images.githubusercontent.com/83953136/168430656-47c16149-e369-4db3-8da0-3736d0762347.jpeg)|
 
-### -  How do the different samples and replicates cluster together? 
+Each gene is represented by a dot. The x-axis represents the average expression of the samples, while y-axis shows the log2 fold change the two different environments, continuous and mineral. Since the continuous samples were run first, the postive log2 fold are genes where genes in the mineral sample were more highly expressed compared to continuous examples, and a negative log2 fold value are genes where the opposite is true.
+
+Compared to published article, I get no 
+
 ### -  What effect and implications has the p-value selection in the expression results? 
+The p-value will determines the number of genes that will have significant changes in differential expression. Thus, if we increase the p-value from 0.05 to 0.10, more genes will be considered 
 ### -  What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant? 
+The q-value
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 ### -  What would you do to increase the statistical power of your expression analysis? 
 
+In order to investigate whether the proteins that showed changes in expression made sense based in the annotations hits I got via Prokka, I extracted the three genes that showed the biggest positive and negative Log2Fold changes after running DESeq2. The results of this can be seen in the table below.
 | Putative Gene Name      | Log2Fold Change    |Annotation        |
 |-------------------------|--------------------|------------------|
 |JKPEAFBB_01772|5.01|Cation efflux system protein CusA|
@@ -248,3 +254,5 @@ My Genome Assembly         |
 |JKPEAFBB_01870|-2.61|hypothetical protein|
 |JKPEAFBB_00009|-2.12|hypothetical protein|
 |JKPEAFBB_01975|-1.66|hypothetical protein|
+
+Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change was 
