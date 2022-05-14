@@ -197,13 +197,14 @@ Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 We can compare it to a reference genome, like the Christel. et.al or other completed genomes, to see if my results and the results of others are similar. For example, the number of hypothetical proteins that Christel. et. al was 1159, which is similar in number to the amount of 'hypothetical proteins' I had. I could also manually curate the annotations by going through all of the hits and checking to see if the match is reasonable. For example, if a sequence matched to a protein in the database that was uniquely eukaryotic in function, than this would be removed from list of annotated genes.
 
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
-To think about: 
-### -  How relevant is the output format that you choose?
-
 
 ### -  How is the alignment score calculated? 
+ The alignment score is calculated by using a substitution matrix like blosum62. For each base pair or amino acid, there exists for a match between the two sequences or a mismatch. If a mismatch occurs, this would be considered a substitution. Substitution happen more or less frequently depending on the base pair or amino acid that these can mismatch to. Likely substitutions have positive values, unlikely ones negative values. The more matches, the higher the score. Unlikely substitutions negatively affect the score. The more positive the score, the better the alignment.
 
-### -  How important is the number of threads when you blast against a database, or against a particular sequence? 
+
+https://www.ncbi.nlm.nih.gov/books/NBK1734/
+
+### 
 
 # Mapping 
 To think about: 
@@ -213,9 +214,8 @@ If I average the percentage of reads mapped onto my assembled genome, it is arou
 
 ### -  What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
 
+![032DB493-9BB7-4D6D-9E05-21CC17C53B69_4_5005_c](https://user-images.githubusercontent.com/83953136/168441991-ea8cc641-c267-443e-8d48-e28fd32a2b86.jpeg)
 
-
-### -  What do you interpret from your read coverage differences across the genome? 
 
 ### -  Do you see big differences between replicates? 
 The table below show the results of bamtools stats for the three replicates for the bacteria in the continuous culture.
@@ -223,8 +223,10 @@ ERR2036629      | ERR2036630   | ERR2036631
 :-------------------------:|:-------------------------:|:---------------------:
 |![400E7827-B115-4035-9A42-F0E94AF70094_4_5005_c](https://user-images.githubusercontent.com/83953136/168431841-5547ede6-6d63-40cc-b5d8-8e0a6c695cb7.jpeg)|![5B3EDCA8-15ED-4E1A-A599-B894E861F9F4_4_5005_c](https://user-images.githubusercontent.com/83953136/168431831-9b8e5bc5-6418-44ca-aba3-e341f2ee4481.jpeg)|![79184D27-4EFC-483C-A11C-F6B073E78A42_4_5005_c](https://user-images.githubusercontent.com/83953136/168431813-e1cdc81d-4d86-4775-81cb-77065efab51b.jpeg)
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
+
 # HTSeq
 ### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+As long as a single count is present, the gene has expressed. There is no threshold on counts where a gene is considered to be expression. Essential genes can produce low transcript and still be considered essential. Count quantity does not necessarily determine the transcripts importance to survival. 
 
 # Expression Analyses 
 To think about: 
@@ -240,10 +242,8 @@ Compared to published article, I get no significant results. These significant r
 
 ### -  What effect and implications has the p-value selection in the expression results? 
 The p-value will determines the number of genes that will have significant changes in differential expression. Thus, if we increase the p-value from 0.05 to 0.10, more genes will be considered to have significant differential expression, since we are lowering the threshold of acceptable certainty.
-### -  What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant? 
-The q-value
+
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
-### -  What would you do to increase the statistical power of your expression analysis? 
 
 In order to investigate whether the proteins that showed changes in expression made sense based in the annotations hits I got via Prokka, I extracted the three genes that showed the biggest positive and negative Log2Fold changes after running DESeq2. The results of this can be seen in the table below.
 | Putative Gene Name      | Log2Fold Change    |Annotation        |
@@ -255,6 +255,7 @@ In order to investigate whether the proteins that showed changes in expression m
 |JKPEAFBB_00009|-2.12|hypothetical protein|
 |JKPEAFBB_01975|-1.66|hypothetical protein|
 
-Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change was an annotated protein sequence. According to Uniprot 
+Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change was an annotated protein sequence CusA. CusA is a sequence found in _E.coli_ which according to Uniprot is "part of a cation efflux system that mediates resistance to copper and silver." A efflux system is a form of active transport that pumps unwanted substances, including heavy metals, antibiotics or ions, from cell. CusA is part of a larger system that plays in important role in building up copper tolerance during both anaerobic and aerobic growth.
 
+https://en.wikipedia.org/wiki/Efflux_(microbiology)
 https://www.uniprot.org/uniprot/P38054
