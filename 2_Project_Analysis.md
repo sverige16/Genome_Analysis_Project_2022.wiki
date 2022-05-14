@@ -128,13 +128,25 @@ https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07227-0
 
 # QUAST Assembly Evaluation
 ### -  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50 %, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, we have a reference genome that we can compare with our assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then 
+N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50 %, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, we have a reference genome that we can compare with our assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then we can conclude that one assembly probably is slightly better than another. 
+
+Like with many of the methods that we use within this field, what measure we use to best summarize the quality of the assembly largely depends on our biological question.
+
+
+
+
 
 http://quast.sourceforge.net/docs/manual.html 
 
 ### -  How does your assembly compare with the reference assembly? What can have caused the differences? 
+My assembly would be considered compared to the public one. 
+My Genome Assembly            |  Reference Genome Assembly
+:-------------------------:|:-------------------------:
+![6BED8C2C-3D83-4B84-8351-942E9BE4D08B_4_5005_c](https://user-images.githubusercontent.com/83953136/168417947-1f976e13-b314-457e-b52e-9aba4ac038ce.jpeg) | ![2DC46422-7846-415C-8815-F2CB73E6919D](https://user-images.githubusercontent.com/83953136/168417954-4487d487-bc45-4a7d-8da3-5248d8c92f69.jpeg)
+
 
 ### -  Why do you think your assembly is better/worse than the public one? 
+
 
 ### -  Is this expected? 
 
@@ -182,5 +194,5 @@ To think about:
 ### -  What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant? 
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 ### -  What would you do to increase the statistical power of your expression analysis? 
-### -  In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data? 
+
 
