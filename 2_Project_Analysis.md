@@ -195,10 +195,11 @@ Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 ### -  How can you evaluate the quality of the obtained functional annotation? 
 We can compare it to a reference genome, like the Christel. et.al or other completed genomes, to see if my results and the results of others are similar. For example, the number of hypothetical proteins that Christel. et. al was 1159, which is similar in number to the amount of 'hypothetical proteins' I had. I could also manually curate the annotations by going through all of the hits and checking to see if the match is reasonable. For example, if a sequence matched to a protein in the database that was uniquely eukaryotic in function, than this would be removed from list of annotated genes.
 
-# Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
-
+# Blastn and Visualization of the genomes using Artemis Comparison Tool (ACT)
+Below is the alignment visualization of my assembled genome (at the top) with an already complete genome (with RefSeq accession number NZ_CP007243.1) (at the bottom). The red lines/regions represent matches, blue lines/regions represent inversions. White patches represent areas in the genome where no matches can be found.
 ![Blast_visualization](https://user-images.githubusercontent.com/83953136/168444442-3fde6ab4-831b-4c69-9243-9ca7ea2dc9d9.png)
 
+In general, large portions of the genomes match well, with preserved synteny. There does exist some small inversions. There exists one part of the sequence that is part of my assembled genome, but not a part of the reference genome (1750000 - 1950000). This would be an area to explore more in depth. As seen in the results from the functional annotation, my assembly has 300+ CDS compared to the reference. This might be an area where many of these extra CDS are located.  Further investigation could be done to understand what characteristics of this sequence makes it included in my assembly, but not the reference.
 ### -  How is the alignment score calculated? 
  The alignment score is calculated by using a substitution matrix like blosum62. For each base pair or amino acid, there exists for a match between the two sequences or a mismatch. If a mismatch occurs, this would be considered a substitution. Substitution happen more or less frequently depending on the base pair or amino acid that these can mismatch to. Likely substitutions have positive values, unlikely ones negative values. The more matches, the higher the score. Unlikely substitutions negatively affect the score. The more positive the score, the better the alignment.
 
@@ -226,7 +227,6 @@ ERR2036629      | ERR2036630   | ERR2036631
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
 
 # HTSeq
-
 ### How many counts would indicate that a gene is expressed?
 As long as a single count is present, the gene has expressed. There is no threshold on counts where a gene is considered to be expression. Essential genes can produce low transcript and still be considered essential. Count quantity does not necessarily determine the transcripts importance to survival. 
 
@@ -247,6 +247,8 @@ The p-value will determines the number of genes that will have significant chang
 
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 No normalization step is needed before using DESeq. DESeq as part of its workflow a normalization step . In general, there are three factors why it is standard practice to normalize reads. The first is read gene length. The longer a read is, the more reads will be mapped onto a gene, even if the expression levels are the same. The second is sequencing depth. Higher sequencing depth can make it a appear that one sample has double the amount of expression compared to another, but this is because we have double the sequencing depth. The third is RNA composition. Some genes such rRNA genes can be very highly expressed. When dividing by the total read count, this can cause other genes to be less expressed, even though these genes have a similar expression pattern to sample without the production of RNA genes.
+
+DESeq takes in non-normalized HTSeq count data and creates factors that can normalize the data if need be. If somebody uses a function to perform an analysis that requires normalization, DESeq applies these factors automatically.
 
 https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html
 
