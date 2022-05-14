@@ -157,7 +157,11 @@ No, not necessarily. Some common characteristics of a bad genome assembly would 
 # Annotation (Prokka)
 To think about: 
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
+Prokka uses several different feature prediction tools in tandem to identify genomic features within the contigs. Prokka uses the following annotation tools Prodigal, RNAmmer, Aragorn, SignalP and Infernal to predict Coding Sequences, Ribosomal RNA Genes, transfer RNA genes, Signal Leader Peptides, and non coding RNA regions respectively.
 
+Genome annotation using Prokka works in a two step process. First
+
+# This is where we are at
 
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
