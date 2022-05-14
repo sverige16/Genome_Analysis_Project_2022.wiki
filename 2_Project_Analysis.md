@@ -159,9 +159,8 @@ To think about:
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
 Prokka uses several different feature prediction tools in tandem to identify genomic features within the contigs. Prokka uses the following annotation tools Prodigal, RNAmmer, Aragorn, SignalP and Infernal to predict Coding Sequences, Ribosomal RNA Genes, transfer RNA genes, Signal Leader Peptides, and non coding RNA regions respectively.
 
-Genome annotation using Prokka works in a two step process. First
+Genome annotation using Prokka works in a two step process. First, the above feature prediction tools identify the coordinates where putatives genes are found. Second, the gene is blasted against databases with known sequences and function. The sequence + annotation with the most significant match is then transferred back to the genome. Prokka does the second step by starting with databases that have been manually curated and therefor have the highest quality before step by step using larger and less curated databases.
 
-# This is where we are at
 
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
@@ -176,9 +175,8 @@ From this figure, it becomes obvious the difficulties that arise from alternativ
 
 Annotation Lecture by Lisa Klaason
 
-
-
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
+
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
 
@@ -213,4 +211,11 @@ To think about:
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 ### -  What would you do to increase the statistical power of your expression analysis? 
 
-
+| Putative Gene Name      | Log2Fold Change    |Prediction        |
+|-------------------------|--------------------|------------------|
+|JKPEAFBB_01772|5.01|Cation efflux system protein CusA|
+|JKPEAFBB_01774|3.89|hypothetical protein|
+|JKPEAFBB_01768|3.83|hypothetical protein|
+|JKPEAFBB_01870|-2.61|hypothetical protein|
+|JKPEAFBB_00009|-2.12|hypothetical protein|
+|JKPEAFBB_01975|-1.66|hypothetical protein|
