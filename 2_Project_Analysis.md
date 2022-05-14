@@ -128,18 +128,16 @@ https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07227-0
 
 # QUAST Assembly Evaluation
 ### -  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50 %, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, we have a reference genome that we can compare with our assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then we can conclude that one assembly probably is slightly better than another. 
+N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50%, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, we have a reference genome that we can compare with our assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then we can conclude that one assembly probably is slightly better than another. 
 
-Like with many of the methods that we use within this field, what measure we use to best summarize the quality of the assembly largely depends on our biological question.
-
-
+Like with many of the methods that we use within this field, what measure we use to best summarize the quality of the assembly largely depends on our biological question. It is generally accepted that it is difficult for an assembler to excel in all aspects of quality. If the focus of the research project is finding whole genes, having long contigs may not be the most important metric to use to assess genome quality. Instead, the number of hits when using an annotation tools such as Prokka might be of more relevance. On the other hand, if we wanted to create a reference genome that we want to annotate extensively both coding and non-coding regions, metrics such as completeness, total size, and longest contig have higher importance.
 
 
 
 http://quast.sourceforge.net/docs/manual.html 
 
 ### -  How does your assembly compare with the reference assembly? What can have caused the differences? 
-Below is the output of some of the basic statistics created by Quast. My total assembly length is longer than the total length of the reference genome assembly. In addition, one of my contigs is longer than the total reference genome. The GC content of both genome assemblies are quite similar
+Below is the output of some of the basic statistics created by Quast. My total assembly length is longer than the total length of the reference genome assembly (2406157). In addition, one of my contigs is longer (2564281 bp) than the total reference genome, but I have three contigs (with lengths 2564281 bp, 59026 bp, 19526 bp. The GC content of both genome assemblies are quite similar
 
 My Genome Assembly            |  Reference Genome Assembly
 :-------------------------:|:-------------------------:
@@ -149,9 +147,12 @@ There are a couple of explanations why these differences exist. Christel et. al 
 
 ### -  Why do you think your assembly is better/worse than the public one? Is this expected? 
 
-It is hard to . However, removing superflous information using biological knowledge through manual curation will improve the quality of the genome in downstream analysis. This is especially true if the manual curation is done by experts within genome assembly and microbiolgy. Downstream analysis that could be most affected by this is the mapping step. If for example RNA-seq reads map onto a contig that is not part of the genome, this will affect the conclusions we can draw from our expression analysis.
+It is difficult to comment the choice of assemblers, this is an area of ongoing research. However, removing superfluous information using biological knowledge through manual curation will improve the quality of the genome in downstream analysis. This is especially true if the manual curation is done by experts within genome assembly and microbiolgy. Downstream analysis that could be most affected by this is the mapping step. If for example RNA-seq reads map onto a contig that is not part of the genome, this will affect the conclusions we can draw from our expression analysis.
+
+It is difficult to use metrics such N50 in this context since both assemblies have a very large contig.
 
 ### -  Does that mean your assembly is bad? Why? 
+No, not necessarily. Some common characteristics of a bad genome assembly would be several, short contigs or a total genome size that is much shorter or much longer than the reference genome. My assembly had one large contig, with two additional shorter ones within a reasonable genomic size range. In my opinion, the assembly can't be considered bad.
 
 # Annotation (Prokka)
 To think about: 
