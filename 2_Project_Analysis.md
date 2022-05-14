@@ -165,6 +165,10 @@ Genome annotation using Prokka works in a two step process. First, the above fea
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
 
+My Genome Assembly            |  Reference Genome Assembly
+:-------------------------:|:-------------------------:
+![6BED8C2C-3D83-4B84-8351-942E9BE4D08B_4_5005_c](https://user-images.githubusercontent.com/83953136/168417947-1f976e13-b314-457e-b52e-9aba4ac038ce.jpeg) | ![2DC46422-7846-415C-8815-F2CB73E6919D](https://user-images.githubusercontent.com/83953136/168417954-4487d487-bc45-4a7d-8da3-5248d8c92f69.jpeg)
+
 
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
 As opposed to prokaryotes where gene prediction means protein prediction, eukaryotic genomes have the added complication of alternative splicing. Below is a figure found in Shafee T, Lowe R (2017). "Eukaryotic and prokaryotic gene structure". WikiJournalof Medicine4(1). DOI:10.15347/wjm/2017.002 which shows transcription in eukaryotes.
@@ -176,11 +180,15 @@ From this figure, it becomes obvious the difficulties that arise from alternativ
 Annotation Lecture by Lisa Klaason
 
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
+Hypothetical protiens: EXPLANATION
+We use the following command to compute number of genes as 'hypothetical protein' : awk '/hypothetical/{++c}END{print c}' Prokka_file.
+We get 1407 hypothetical proteins. 
+
 
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
-
-
+COMPARE NUMBER WITH REFERENCE GENOME
+Number of hypothetical proteins: 1159
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
 To think about: 
 ### -  How relevant is the output format that you choose?
@@ -211,7 +219,7 @@ To think about:
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
 ### -  What would you do to increase the statistical power of your expression analysis? 
 
-| Putative Gene Name      | Log2Fold Change    |Prediction        |
+| Putative Gene Name      | Log2Fold Change    |Annotation        |
 |-------------------------|--------------------|------------------|
 |JKPEAFBB_01772|5.01|Cation efflux system protein CusA|
 |JKPEAFBB_01774|3.89|hypothetical protein|
