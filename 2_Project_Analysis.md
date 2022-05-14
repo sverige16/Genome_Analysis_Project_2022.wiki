@@ -223,12 +223,15 @@ ERR2036629      | ERR2036630   | ERR2036631
 :-------------------------:|:-------------------------:|:---------------------:
 |![400E7827-B115-4035-9A42-F0E94AF70094_4_5005_c](https://user-images.githubusercontent.com/83953136/168431841-5547ede6-6d63-40cc-b5d8-8e0a6c695cb7.jpeg)|![5B3EDCA8-15ED-4E1A-A599-B894E861F9F4_4_5005_c](https://user-images.githubusercontent.com/83953136/168431831-9b8e5bc5-6418-44ca-aba3-e341f2ee4481.jpeg)|![79184D27-4EFC-483C-A11C-F6B073E78A42_4_5005_c](https://user-images.githubusercontent.com/83953136/168431813-e1cdc81d-4d86-4775-81cb-77065efab51b.jpeg)
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
+# HTSeq
+### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 
 # Expression Analyses 
 To think about: 
 ### -  If your expression results differ from those in the published article, why could it be? 
-My Genome Assembly         | Reference Genome Assembly | 
-:-------------------------:|:-------------------------:|
+B
+My Genome Assembly         |
+:-------------------------:|
 ![DB77F48D-A9F9-496E-B516-7AAEEBE632E4](https://user-images.githubusercontent.com/83953136/168430656-47c16149-e369-4db3-8da0-3736d0762347.jpeg)|
 
 ### -  How do the different samples and replicates cluster together? 
