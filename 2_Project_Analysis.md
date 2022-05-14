@@ -161,6 +161,16 @@ To think about:
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
 
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
+As opposed to prokaryotes where gene prediction means protein prediction, eukaryotic genomes have the added complication of alternative splicing. Below is a figure found in Shafee T, Lowe R (2017). "Eukaryotic and prokaryotic gene structure". WikiJournalof Medicine4(1). DOI:10.15347/wjm/2017.002 which shows transcription in eukaryotes.
+
+![ADB3D075-4117-41A2-8F97-83961D7275C1](https://user-images.githubusercontent.com/83953136/168420494-88ed8681-998c-490a-9928-b865fc9e00d7.jpeg)
+
+From 
+Eukaryotes are also harder to predict based on predictions because exons in eukaryotes tend to be shorter than those found in prokaryotes.
+
+Annotation Lecture by Lisa Klaason
+
+
 
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
 
