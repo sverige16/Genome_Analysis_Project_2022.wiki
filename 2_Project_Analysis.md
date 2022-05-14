@@ -163,11 +163,16 @@ Genome annotation using Prokka works in a two step process. First, the above fea
 
 
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
+
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
+
+Below is a table of the output from the feature detection.
 
 My Genome Assembly            |  Reference Genome Assembly
 :-------------------------:|:-------------------------:
 ![93EC2E78-D3C7-4CBE-A24F-D975042A2BBC_4_5005_c](https://user-images.githubusercontent.com/83953136/168427743-44140e9c-c7b5-4dbb-8226-84c23a118350.jpeg) | ![A10F17BA-46E1-497A-B552-D5D841B377F2_4_5005_c](https://user-images.githubusercontent.com/83953136/168427738-3a5bd9ca-e3df-4cc4-991a-905003d9188d.jpeg)
+
+In general, the number of features of each kind are quite similar. The only difference is the number of CDS detected, with my assembly finding over 300 more coding regions compared to the reference. Some of this probably has to with the authors of the reference genome removing extra contigs, thus removing genomic locations where CDS could be detected.
 
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
 As opposed to prokaryotes where gene prediction means protein prediction, eukaryotic genomes have the added complication of alternative splicing. Below is a figure found in Shafee T, Lowe R (2017). "Eukaryotic and prokaryotic gene structure". WikiJournalof Medicine4(1). DOI:10.15347/wjm/2017.002 which shows transcription in eukaryotes.
@@ -179,20 +184,21 @@ From this figure, it becomes obvious the difficulties that arise from alternativ
 Annotation Lecture by Lisa Klaason
 
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
-Hypothetical protiens: EXPLANATION
-We use the following command to compute number of genes as 'hypothetical protein' : awk '/hypothetical/{++c}END{print c}' Prokka_file.
-We get 1407 hypothetical proteins. 
+During the second step of genome annotation using Prokka, gene sequences from the genome assembly are blasted against databases with various degrees of curation. Genes annotated as 'hypothetical proteins' are those proteins in which no matches could be found given a certain threshold.By usinag the following command, the number of genes labels as 'hypothetical protein' was found be 1407.
+  
+       awk '/hypothetical/{++c}END{print c}' Prokka_file
+
+Generally, the expected percentage of 'hypothetical proteins' would be lower. However, we are assembling a genome that hasn't been well described before compared to other model organism like _E.coli_. Therefor, many of these hypothetical genes may not have been characterized and thus won't be found in curated databases that I blasted against. A possible solution that could improve this would be create my own database of genomes of related species and blast it also against these sequences. This would at increase the certainty that some of these 'hypothetical proteins' are CDS and not mistakes by Prokka.
 
 
+Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
+We can compare it to a reference genome, like the Christel. et.al or other completed genomes, to see if my results and the results of others are similar. For example, the number of hypothetical proteins that Christel. et. al was 1159, which is similar in number to the amount of 'hypothetical proteins' I had. I could also manually curate the annotations by going through all of the hits and checking to see if the match is reasonable. For example, if a sequence matched to a protein in the database that was uniquely eukaryotic in function, than this would be removed from list of annotated genes.
 
-Number of hypothetical proteins: 1159
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
 To think about: 
 ### -  How relevant is the output format that you choose?
-
-### -  How do the resulting hits vary when you change the minimum e-value? 
 
 ### -  How is the alignment score calculated? 
 
@@ -203,8 +209,7 @@ To think about:
 ### -  What percentage of your reads map back to your contigs? Why do you think that is? 
 ### -  What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
 ### -  What percentage of reads map to genes? 
-### -  How many reads do not map to genes? What does that mean? How does that 
-### relate to the type of sequencing data you are mapping? 
+### -  How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping? 
 ### -  What do you interpret from your read coverage differences across the genome? 
 ### -  Do you see big differences between replicates? 
 
