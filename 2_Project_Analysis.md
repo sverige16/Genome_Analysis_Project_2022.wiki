@@ -167,8 +167,7 @@ Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 
 My Genome Assembly            |  Reference Genome Assembly
 :-------------------------:|:-------------------------:
-![6BED8C2C-3D83-4B84-8351-942E9BE4D08B_4_5005_c](https://user-images.githubusercontent.com/83953136/168417947-1f976e13-b314-457e-b52e-9aba4ac038ce.jpeg) | ![2DC46422-7846-415C-8815-F2CB73E6919D](https://user-images.githubusercontent.com/83953136/168417954-4487d487-bc45-4a7d-8da3-5248d8c92f69.jpeg)
-
+![93EC2E78-D3C7-4CBE-A24F-D975042A2BBC_4_5005_c](https://user-images.githubusercontent.com/83953136/168427743-44140e9c-c7b5-4dbb-8226-84c23a118350.jpeg) | ![A10F17BA-46E1-497A-B552-D5D841B377F2_4_5005_c](https://user-images.githubusercontent.com/83953136/168427738-3a5bd9ca-e3df-4cc4-991a-905003d9188d.jpeg)
 
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
 As opposed to prokaryotes where gene prediction means protein prediction, eukaryotic genomes have the added complication of alternative splicing. Below is a figure found in Shafee T, Lowe R (2017). "Eukaryotic and prokaryotic gene structure". WikiJournalof Medicine4(1). DOI:10.15347/wjm/2017.002 which shows transcription in eukaryotes.
@@ -187,7 +186,7 @@ We get 1407 hypothetical proteins.
 
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
-COMPARE NUMBER WITH REFERENCE GENOME
+
 Number of hypothetical proteins: 1159
 # Blastn and Visualization of the genomes Artemis Comparison Tool (ACT)
 To think about: 
