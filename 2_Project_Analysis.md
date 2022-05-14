@@ -200,6 +200,7 @@ We can compare it to a reference genome, like the Christel. et.al or other compl
 To think about: 
 ### -  How relevant is the output format that you choose?
 
+
 ### -  How is the alignment score calculated? 
 
 ### -  How important is the number of threads when you blast against a database, or against a particular sequence? 
@@ -207,16 +208,28 @@ To think about:
 # Mapping 
 To think about: 
 ### -  What percentage of your reads map back to your contigs? Why do you think that is? 
-### -  What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
-### -  What percentage of reads map to genes? 
-### -  How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping? 
-### -  What do you interpret from your read coverage differences across the genome? 
-### -  Do you see big differences between replicates? 
+If I average the percentage of reads mapped onto my assembled genome, it is around 90%. 
+![B45C810B-B794-4BC7-9774-8CFD7D0A7AF6_4_5005_c](https://user-images.githubusercontent.com/83953136/168435437-7f0803e4-2cf4-49e5-bb00-3b5510dc0c5a.jpeg)
 
+### -  What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
+
+
+
+### -  What do you interpret from your read coverage differences across the genome? 
+
+### -  Do you see big differences between replicates? 
+The table below show the results of bamtools stats for the three replicates for the bacteria in the continuous culture.
+ERR2036629      | ERR2036630   | ERR2036631   
+:-------------------------:|:-------------------------:|:---------------------:
+|![400E7827-B115-4035-9A42-F0E94AF70094_4_5005_c](https://user-images.githubusercontent.com/83953136/168431841-5547ede6-6d63-40cc-b5d8-8e0a6c695cb7.jpeg)|![5B3EDCA8-15ED-4E1A-A599-B894E861F9F4_4_5005_c](https://user-images.githubusercontent.com/83953136/168431831-9b8e5bc5-6418-44ca-aba3-e341f2ee4481.jpeg)|![79184D27-4EFC-483C-A11C-F6B073E78A42_4_5005_c](https://user-images.githubusercontent.com/83953136/168431813-e1cdc81d-4d86-4775-81cb-77065efab51b.jpeg)
+The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
 
 # Expression Analyses 
 To think about: 
 ### -  If your expression results differ from those in the published article, why could it be? 
+My Genome Assembly         | Reference Genome Assembly | 
+:-------------------------:|:-------------------------:|
+![DB77F48D-A9F9-496E-B516-7AAEEBE632E4](https://user-images.githubusercontent.com/83953136/168430656-47c16149-e369-4db3-8da0-3736d0762347.jpeg)|
 
 ### -  How do the different samples and replicates cluster together? 
 ### -  What effect and implications has the p-value selection in the expression results? 
