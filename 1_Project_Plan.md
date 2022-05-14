@@ -1,4 +1,4 @@
-# Welcome to the Genome_Analysis_Project_2022 wiki!
+# Welcome to the Genome_Analysis_Project_2022!
 
 ## Background:
 
