@@ -158,15 +158,17 @@ No, not necessarily. Some common characteristics of a bad genome assembly would 
 To think about: 
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
 
+
+Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 ### -  How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ? 
+
 
 ### -  Why is it more difficult to do the functional annotation in eukaryotic genomes? 
 As opposed to prokaryotes where gene prediction means protein prediction, eukaryotic genomes have the added complication of alternative splicing. Below is a figure found in Shafee T, Lowe R (2017). "Eukaryotic and prokaryotic gene structure". WikiJournalof Medicine4(1). DOI:10.15347/wjm/2017.002 which shows transcription in eukaryotes.
 
 ![ADB3D075-4117-41A2-8F97-83961D7275C1](https://user-images.githubusercontent.com/83953136/168420494-88ed8681-998c-490a-9928-b865fc9e00d7.jpeg)
 
-From 
-Eukaryotes are also harder to predict based on predictions because exons in eukaryotes tend to be shorter than those found in prokaryotes.
+From this figure, it becomes obvious the difficulties that arise from alternative splicing. Finding exons does not mean we have found a putative protein, and different combinations of splicing exons together results in different proteins, if these exons are even included at all. In addition, splicing signal from acceptor and donor sites are variable. Eukaryotes are also harder to predict based on predictions because exons in eukaryotes tend to be shorter than those found in prokaryotes. Thus predicting functional annotation for eukaryotes is significantly in comparison to prokaryotes.
 
 Annotation Lecture by Lisa Klaason
 
