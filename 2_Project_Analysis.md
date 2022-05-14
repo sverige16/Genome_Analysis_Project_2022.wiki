@@ -1,80 +1,16 @@
-# Trimmomatic
-### -  How many reads have been discarded after trimming? 
-<img width="1425" alt="Screen Shot 2022-05-12 at 8 45 44 PM" src="https://user-images.githubusercontent.com/83953136/168147060-e7703363-af75-4e38-9415-cb144148e544.png">
-From the slurm file, we can see that the Trimmomatic software very rarely dropped an entire paired end read (Less than 0.5% of the time). However, some reads fared better than others. The sequencing reads in ERR2036632_1 much fewer reads that were both forward and reverse reads were not removed.
+The following analysis of each step of the project follows the same sequential order in which it was done. Each new method with the software used is associated with a number. This number is the same number found in the script used to perform the analysis in the code folder. A short introduction is provided for each method, followed by the relevant questions found in the student manual (not all questions were included). If further analysis was needed, this analysis was placed after the questions.
 
-### -  How can this affect your future analyses and results? 
-The purpose of trimming reads is to remove adapter sequences and base pairs where the quality is so low that it cannot be relied upon as a reliable base pair. How trimming effects downstream analyses and results is not entirely clear. However, in general trimming reduces the number of reads, which can in turn effect the quantification of reads counts during mapping for example. This could change what genes appear to be expressed more or less often in a given environment. Research shows that trimming does result in more mappable reads, which makes sense given that low quality bases that could affect mapping are removed.
+The analysis attempts to partly replicate the work of Christel S, Herold M, Bellenberg S, El Hajjami M, Buetti-Dinh A, Pivkin IV, Sand W, Wilmes P, Poetsch A, Dopson M. 2018. Multi- omics reveals the lifestyle of the acidophilic, mineral-oxidizing model species _Leptospirillum ferriphilum_T. Appl Environ Microbiol 84:e02091-17. https://doi.org/10.1128/AEM.02091-17 (Paper 2). For an introduction to the this paper and some biological context, see the page _Project Plan_.
 
-https://www.basepairtech.com/blog/trimming-for-rna-seq-data/
+# 1_Canu: DNA assembly
+The first step that was performed was taking the PacBio reads from the experimental samples used to in _Christel et. al_ and use Canu, a genome assembly software, to create an assembled genome. 
 
-### -  How is the quality of your data after trimming? 
-We can see the several improvements in the data quality after trimming, as seen in the improvements of the pre-trimmed and post-trimmed FASTQC files. Two examples are the following
-1. Adapter content
-Below are two plots which show the cumulative fraction of reads where where the sequence library adapter sequence is identified at the indicated base position (for sample ERR2036629_1). 
-Before trimming we can see an increase in this the fraction of adapter sequence in reads, which is probably due to the fact that this is RNA-seq data and the sequence reads through to the adapter at the 3’ end of the read. 
-![C8E9218A-4028-4A88-84E1-EA214D7E3C00](https://user-images.githubusercontent.com/83953136/168154284-ea4919b2-c8fd-4c10-9525-cb98aff23b71.jpeg)
-After trimming, we see that no adapter sequences can be found in our reads.
-![9B79FA25-6744-4D7E-9BD1-E3B54F577617](https://user-images.githubusercontent.com/83953136/168154381-8609d989-ea81-46f7-a3a1-a4e299a9c533.jpeg)
-
-2. Per base sequence quality
-This metric is a box-and-whisker plot. Each box and whisker is a quality scoring statistic in which an average quality score is given for each position along all the reads in the file. The yellow box represents the inner-quartile range for 25th to 75th percentile, the upper and lower whiskers represent the 10th and 90th percentile scores while the blue line represents the mean score.
- 
-
-Before trimming, we can see that per base quality is quite low for the later positions in the sequences. These are positions in reads that are candidates for being trimmed.
-![250F19C5-96E3-4736-9FAD-66A249FC2574](https://user-images.githubusercontent.com/83953136/168157032-2cd935c6-739b-4c74-b352-5d3140848903.jpeg)
-
-After trimming, we can see that both the average base quality, 25th to 75th percentile and 10th and 90th percentiles are almost all above the quality score threshold of 20.
-
-![9DA9CEDC-2AFC-41AF-90EB-4983B42FA0C1](https://user-images.githubusercontent.com/83953136/168157310-9cc777be-ffab-4468-bb32-327ead905ad3.jpeg)
-
-
-Source: https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/
-### -  What do the LEADING, TRAILING and SLIDINGWINDOW options do?
-When we use trimmomatic, there are certain paramaeters that we can define that is supposed to help improve the quality of the trimmed reads.
-
-ILLUMINACLIP:TruSeq3-PE.fa:2:30:10: A fasta file (TrueSeq3-PE.fa) is given with the sequence of adapters to be removed.
-LEADING: Removes all bases with low quality (specified by number following LEADING) or N bases at the beginning of the sequence. 
-TRAILING: Similar to sequence, except removing all low quality or N bases at the end of a read.
-SLIDINGWINDOW: For the example SLIDINGWINDOW:4:15, a sliding window is used to scan a 4 base window. If the quality of the score is below a certain threshold (say 15), base is removed.  
-http://www.usadellab.org/cms/?page=trimmomatic
-# FastQC
-To think about: 
-###   -  What is the structure of a FASTQ file? 
- Generally has a uniform structure with four lines per sequence
-*  Line 1: begins with '@' symbol, followed by sequence ID and perhaps a description
-*  Line 2: actual sequencing letters
-*  Line 3: begins with '+' symbol, may have sequence ID and description again
-*  Line 4: Provides the quality score values from the sequence in line 2. 
-
-https://en.wikipedia.org/wiki/FASTQ_format
-###   -  How is the quality of the data stored in the FASTQ files? How are paired reads identified? 
-Quality score values are represented by ASCII characters. A higher score means a higher quality base pair. The following string are all of the ASCII characters ordered from left to right in increasing quality:
-  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ 
-
-Paired reads are identified by the fact that we have two FASTQ files with the same sequence ID number, but with two different endings in the file names. An example would be ERR2036629_1.fastq.gz and ERR2036629_2.fastq.gz. Therefore, two separate files will be assessed when running FastQC.
-
-###   -  How is the quality of your data? 
-In general, the quality of the raw reads is quite good. Quality becomes at the ends of the reads, which is standard for Illumina sequencing, but this quality decrease below our acceptable quality threshold of Q = 20 happens at lower rate of sequence. 
-We can also use the number of reads completely dropped after trimming as a measurement of how bad the raw RNA-seq data was from the beginning. For all samples, the percentage of both reads being dropped was less than 0.5%, which is quite good.
-
-https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html
-
-###   -  What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
-Achieving high sequence reads from RNA-seq data is challenging for several reasons. RNA degrades rapidly compared to DNA, which lowers the sequence quality and can result in less reads for RNA count quantification. It can also affect what biological conclusions we can draw about expression levels, especially if degradation is not uniform across all transcripts. There are also technical reasons that could generate the issues we observe in the data. The phenomenon of phasing in Illumina sequencing, when the blocker is not correctly removed after signal detection, is the reason why we see decreasing sequence quality over time. Since a new nucleotide cannot bind to this DNA fragment, the old nucleotide is detected one more time. The fluorescence signal will therefor not be as strong. The downstream effect will be that the fluorescence signal will differ from the synchronous signal of the other nucleotides for the sequencing. Several of these events simultaneously can result in a poor fluorescence signal, thus resulting in worse sequence quality at the later positions within the sequence.
-Poor reads without trimming could affect how well the reads map onto our assembled genome, since the nucleotides at the end of the sequence have a higher probability of being wrong. Trimming reads also have an impact on subsequent analyses, as previously discussed.
-
-https://www.ecseq.com/support/ngs/why-does-the-sequence-quality-decrease-over-the-read-in-illumina
-
-
-# Canu: DNA assembly
 ### -  What information can you get from the plots and reports given by the assembler (if you get any)? 
-From the report generated by Canu, we get some basic statistics about genome assembly output. We can assess certain characteristics of the genome assembly like how low coverage is from correction, if the k-mer distribution appears to be strange, the distribution of the length of trimmed reads, N50 etc.. Strange distributions would alert us to the fact that the assembly did not perform successfully.
+From the report generated by Canu, I can get some basic statistics about genome assembly output. I can assess certain characteristics of the genome assembly like how low coverage is from correction, if the k-mer distribution appears to be strange, the distribution of the length of trimmed reads, N50 etc.. Strange distributions would alert me to the fact that the assembly did not perform successfully.
 
 For my data, I get for example coverage of 30.98 times coverage for my trimmed reads, with a relatively good normal distribution of trimmed read length.
 
 ![04E32B78-540E-4876-BC5B-CFAAE9180445](https://user-images.githubusercontent.com/83953136/168253959-d1dc5d82-a795-4716-aa8c-4fb24fc35103.jpeg)
-
 
 ### -  What intermediate steps generate informative output about the assembly? 
 1. Correction: output is processed reads after specialized algorithms have attempted to fix incorrect bases stemming from the high error rates inherent in PacBio reads.
@@ -82,21 +18,19 @@ For my data, I get for example coverage of 30.98 times coverage for my trimmed r
 3. Unitigging/Assembly: output is the assembled genome given the trimmed reads.
 
 ### -  How many contigs do you expect? How many do you obtain? 
-In an ideal world, I would expect no contigs because the genome of focus in this project is a bacteria with a circular genome, meaning no chromosomes. Therefore, since there are are no gaps, it in theory should be one continuous contig.
+In an ideal world, I would expect one contig because the genome of focus in this project is a bacteria with a circular genome, meaning no chromosomes. Therefore, since there are are no gaps, it in theory should be one continuous contig.
 
 My genome assembly has a total of 3 contigs.
 ![E36A14C7-13FA-4C91-9147-F579BA3DE2A7_4_5005_c](https://user-images.githubusercontent.com/83953136/168253365-1559340a-9052-4ebe-8165-1d6dd0e29e80.jpeg)
 
-
 ### -  What is the difference between a ‘contig’ and a ‘unitig’? 
-Let us first define the two terms:
-A contig consists of a set of reads, a layout that includes all the reads and leaves no gaps. In other words, it covers a contiguous interval, and is generally includes a multiple sequence alignment of the reads, and a consensus sequence. contigs consist of one or more unitigs. Note the consensus may contain (small) gaps spanned by reads even though the layout includes no (0X) gaps.
-A unitig is a special kind of contig where all the data coming from reads, overlaps and mate constraints are consistent. Unitigs are assembled sequences where groups of fragments do not have any sequence conflicts
+I'll first define the two terms:
+A contig is a layout of a set of reads that includes all the reads and leaves no gaps. In other words, it covers a contiguous interval, and generally includes a multiple sequence alignment of the reads. Normally it is a consensus sequence. 
+A unitig is a special kind of contig where all the data coming from reads, overlaps and mate constraints are consistent. Unitigs are assembled sequences where groups of fragments do not have any sequence conflicts.
 
 Therefore, we can say that a contig consists of one or more unitigs in a continuous sequence. 
 
-From  Pacific Biosciences Hybrid Assembly Practical
-
+Reference: Pacific Biosciences Hybrid Assembly Practical
 
 ### -  What is the difference between a ‘contig’ and a ‘scaffold’? 
 Let us first define scaffold.
@@ -104,37 +38,37 @@ Scaffold: consists of sequences separated by gaps of known length. Each sequence
 
 ![179ED281-FC00-4145-85B8-8B7A48090D83_4_5005_c](https://user-images.githubusercontent.com/83953136/168075934-a2def578-aaea-4246-8525-2c8402ea1957.jpeg)
 
-https://en.wikipedia.org/wiki/Scaffolding_(bioinformatics)
+Reference: https://en.wikipedia.org/wiki/Scaffolding_(bioinformatics)
 
 ### -  What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer? 
-K-mers are substrings of the DNA sequence. In DNA Assembly, sequencing technology such as Illumina reads the sequence of interest in small framgent. The goal is to then reconstruct the whole sequence from these fragments, while also taking into account read errors and read misses. K-mers are used for the construction of De Bruijn graphs, which is the tool used for this reconstruction. 
+K-mers are substrings of the DNA sequence. In DNA Assembly, sequencing technology such as Illumina reads the sequence of interest in small fragments. The goal is to then reconstruct the whole sequence from these fragments, while also taking into account read errors and read misses. K-mers are used for the construction of De Bruijn graphs, which is the tool used for this reconstruction. 
 
 Deciding what k-mer to use is therefor important to optimize the De Bruijn graph generator. The following table shows some of the benefits and problems of using larger versus smaller k-mers.
 
 
  | K-Mer Length| Drawbacks | Benefits
 | ------------- | ------------- |-----------|
-|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k -mer will entirely within the repeat regio 2. K-mer sequences of shorter length of less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system. 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
-|Long K -Mers |1. Increases the number of edges in the De Bruijn graph, which increases requirement on memory storage. 2. Larger k-mer increases the risk that overlapping with another k-mer will not be by k -1.|1. Alleviates problem with small repeat region, since k-mers will include both repeat and non-repeat regions. 2. Number of vertices in De Bruijn graph decreases, which helps with the genome assembly since there are less possible paths to traverse.
+|Short K-Mers |1. Have a more difficult time resolving repetitive sequences, since the k-mer could be entirely within a repeat region. 2. K-mer sequences of shorter length have less information compared to k-mer sequences of larger length. |1. It will decrease the number of edges stored in the graph, which in turn lowers the memory demands on the computational system. 2. Increased probability that k-mers will overlap, which is mandatory for De Bruijn based assembler to work.  |
+|Long K -Mers |1. Increases the number of edges in the De Bruijn graph, which increases requirement on memory storage. 2. Larger k-mer increases the risk that overlapping with another k-mer will not be by k- 1.|1. Alleviates problem with small repeat region, since k-mers will include both repeat and non-repeat regions. 2. Number of vertices in De Bruijn graph decreases, which helps with the genome assembly since there are less possible paths to traverse.
 
 
-https://en.wikipedia.org/wiki/K-mer
+Reference: https://en.wikipedia.org/wiki/K-mer
 
 
 ### -  Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
-Long-read sequence technologies like PacBio tend to have higher error rates and read lengths than short read sequencing technologies like Illumina. As a result, specialized algorithms have been developed in order to take into to correct for these significantly higher rates. This is turn can can increase alignment identities of overlapping reads, which makes overlap detection significantly easier and hopefully improves assembly. Canu has incorporated this into its genome assembly process.
-https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07227-0
+Long-read sequence technologies like PacBio tend to have higher error rates and read lengths than short read sequencing technologies like Illumina. As a result, specialized algorithms have been developed in order to take this into account and to correct for these significantly higher error rates. This is turn can can increase alignment identities of overlapping reads, which makes overlap detection significantly easier and hopefully improves assembly. Canu has incorporated this into its genome assembly process.
+
+Reference: https://bmcgenomics.biomedcentral.com/articles/10.1186/s12864-020-07227-0
  
 
-# QUAST Assembly Evaluation
+# 2_QUAST: Assembly Evaluation
+Once the genome has been assembled, the assembly was evaluated to make sure that assembler performed well. Quast was the software used in this project.
 ### -  What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
-N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50%, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, we have a reference genome that we can compare with our assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then we can conclude that one assembly probably is slightly better than another. 
+N50, N75, N90 can be considered weighted mean statistics so that a certain length of the entire assembly is contained in contigs of a certain length or longer. For N50, this coverage is 50%, for N90, this is 90% and so on. To compare N50 values, the two genomes have to be approximately the same length. N50 is used to discuss the distribution of contig lengths. The larger the N50 value, the higher the contig weighted mean of the contig length. In this case, there exists a reference genome that I can compare with my assembled genome, since they are of approximately the same size. If the N50 score is significantly higher in one compared to another, then I can conclude that one assembly probably is slightly better than another. 
 
-Like with many of the methods that we use within this field, what measure we use to best summarize the quality of the assembly largely depends on our biological question. It is generally accepted that it is difficult for an assembler to excel in all aspects of quality. If the focus of the research project is finding whole genes, having long contigs may not be the most important metric to use to assess genome quality. Instead, the number of hits when using an annotation tools such as Prokka might be of more relevance. On the other hand, if we wanted to create a reference genome that we want to annotate extensively both coding and non-coding regions, metrics such as completeness, total size, and longest contig have higher importance.
+Like with many of the methods that are used within this field, what measure I use to best summarize the quality of the assembly largely depends on the biological question. It is generally accepted that it is difficult for an assembler to excel in all aspects of quality. If the focus of the research project is finding whole genes, having long contigs may not be the most important metric to use to assess genome quality. Instead, the number of hits when using an annotation tools such as Prokka might be of more relevance. On the other hand, if I wanted to create a reference genome that I wanted to annotate extensively both coding and non-coding regions, metrics such as completeness, total size, and longest contig have higher importance.
 
-
-
-http://quast.sourceforge.net/docs/manual.html 
+Reference: http://quast.sourceforge.net/docs/manual.html 
 
 ### -  How does your assembly compare with the reference assembly? What can have caused the differences? 
 Below is the output of some of the basic statistics created by Quast. My total assembly length is longer than the total length of the reference genome assembly (2406157). In addition, one of my contigs is longer (2564281 bp) than the total reference genome, but I have three contigs (with lengths 2564281 bp, 59026 bp, 19526 bp. The GC content of both genome assemblies are quite similar
@@ -143,19 +77,20 @@ My Genome Assembly            |  Reference Genome Assembly
 :-------------------------:|:-------------------------:
 ![6BED8C2C-3D83-4B84-8351-942E9BE4D08B_4_5005_c](https://user-images.githubusercontent.com/83953136/168417947-1f976e13-b314-457e-b52e-9aba4ac038ce.jpeg) | ![2DC46422-7846-415C-8815-F2CB73E6919D](https://user-images.githubusercontent.com/83953136/168417954-4487d487-bc45-4a7d-8da3-5248d8c92f69.jpeg)
 
-There are a couple of explanations why these differences exist. Christel et. al performed a manual curation of the assembled genome, including the removal of a second contig due to low coverage depth and absence of typical plasmid genes. In addition, different assemblers have different algorithms for performing this assembly. It is highly likely that they used another genome assembler (not Canu), which could explain the difference in results.
+There are a couple of explanations why these differences exist. _Christel et. al_ performed a manual curation of the assembled genome, including the removal of a second contig due to low coverage depth and absence of typical plasmid genes. In addition, different assemblers have different algorithms for performing this assembly. It is also possible that they used another genome assembler (not Canu), which could explain the difference in results.
 
 ### -  Why do you think your assembly is better/worse than the public one? Is this expected? 
 
-It is difficult to comment the choice of assemblers, this is an area of ongoing research. However, removing superfluous information using biological knowledge through manual curation will improve the quality of the genome in downstream analysis. This is especially true if the manual curation is done by experts within genome assembly and microbiolgy. Downstream analysis that could be most affected by this is the mapping step. If for example RNA-seq reads map onto a contig that is not part of the genome, this will affect the conclusions we can draw from our expression analysis.
+It is difficult to comment the choice of assemblers, this is an area of ongoing research. However, removing superfluous information using biological knowledge through manual curation will improve the quality of the genome in downstream analysis. This is especially true if the manual curation is done by experts within genome assembly and microbiology. Downstream analysis that could be most affected by this is the mapping step. If for example RNA-seq reads map onto a contig that is not part of the genome, this will affect the conclusions that I can draw from in expression analysis step.
 
-It is difficult to use metrics such N50 in this context since both assemblies have a very large contig.
+It is difficult to use metrics such N50 in this context since both assemblies are dominated by one very large contig.
 
 ### -  Does that mean your assembly is bad? Why? 
-No, not necessarily. Some common characteristics of a bad genome assembly would be several, short contigs or a total genome size that is much shorter or much longer than the reference genome. My assembly had one large contig, with two additional shorter ones within a reasonable genomic size range. In my opinion, the assembly can't be considered bad.
+No, not necessarily. Some common characteristics of a bad genome assembly would be several, short contigs or a total genome size that is much shorter or much longer than the reference genome. My assembly had one large contig, with two additional shorter ones within a reasonable genomic size range. In my opinion, the assembly should be considered quite good.
 
-# Annotation (Prokka)
-To think about: 
+
+# 3_Prokka: Annotation
+In order to determine the function of the genes cause the differential expression
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
 Prokka uses several different feature prediction tools in tandem to identify genomic features within the contigs. Prokka uses the following annotation tools Prodigal, RNAmmer, Aragorn, SignalP and Infernal to predict Coding Sequences, Ribosomal RNA Genes, transfer RNA genes, Signal Leader Peptides, and non coding RNA regions respectively.
 
@@ -195,7 +130,7 @@ Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 ### -  How can you evaluate the quality of the obtained functional annotation? 
 We can compare it to a reference genome, like the Christel. et.al or other completed genomes, to see if my results and the results of others are similar. For example, the number of hypothetical proteins that Christel. et. al was 1159, which is similar in number to the amount of 'hypothetical proteins' I had. I could also manually curate the annotations by going through all of the hits and checking to see if the match is reasonable. For example, if a sequence matched to a protein in the database that was uniquely eukaryotic in function, than this would be removed from list of annotated genes.
 
-# Blastn and Visualization of the genomes using Artemis Comparison Tool (ACT)
+# 4_5_Blastn and Visualization of the genomes using Artemis Comparison Tool (ACT)
 Below is the alignment visualization of my assembled genome (at the top) with an already complete genome (with RefSeq accession number NZ_CP007243.1) (at the bottom). The red lines/regions represent matches, blue lines/regions represent inversions. White patches represent areas in the genome where no matches can be found.
 ![Blast_visualization](https://user-images.githubusercontent.com/83953136/168444442-3fde6ab4-831b-4c69-9243-9ca7ea2dc9d9.png)
 
@@ -206,9 +141,78 @@ In general, large portions of the genomes match well, with preserved synteny. Th
 
 https://www.ncbi.nlm.nih.gov/books/NBK1734/
 
+# 6_8_FastQC: Read Quality
+To think about: 
+###   -  What is the structure of a FASTQ file? 
+ Generally has a uniform structure with four lines per sequence
+*  Line 1: begins with '@' symbol, followed by sequence ID and perhaps a description
+*  Line 2: actual sequencing letters
+*  Line 3: begins with '+' symbol, may have sequence ID and description again
+*  Line 4: Provides the quality score values from the sequence in line 2. 
+
+https://en.wikipedia.org/wiki/FASTQ_format
+###   -  How is the quality of the data stored in the FASTQ files? How are paired reads identified? 
+Quality score values are represented by ASCII characters. A higher score means a higher quality base pair. The following string are all of the ASCII characters ordered from left to right in increasing quality:
+  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ 
+
+Paired reads are identified by the fact that we have two FASTQ files with the same sequence ID number, but with two different endings in the file names. An example would be ERR2036629_1.fastq.gz and ERR2036629_2.fastq.gz. Therefore, two separate files will be assessed when running FastQC.
+
+###   -  How is the quality of your data? 
+In general, the quality of the raw reads is quite good. Quality becomes at the ends of the reads, which is standard for Illumina sequencing, but this quality decrease below our acceptable quality threshold of Q = 20 happens at lower rate of sequence. 
+We can also use the number of reads completely dropped after trimming as a measurement of how bad the raw RNA-seq data was from the beginning. For all samples, the percentage of both reads being dropped was less than 0.5%, which is quite good.
+
+https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html
+
+###   -  What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
+Achieving high sequence reads from RNA-seq data is challenging for several reasons. RNA degrades rapidly compared to DNA, which lowers the sequence quality and can result in less reads for RNA count quantification. It can also affect what biological conclusions we can draw about expression levels, especially if degradation is not uniform across all transcripts. There are also technical reasons that could generate the issues we observe in the data. The phenomenon of phasing in Illumina sequencing, when the blocker is not correctly removed after signal detection, is the reason why we see decreasing sequence quality over time. Since a new nucleotide cannot bind to this DNA fragment, the old nucleotide is detected one more time. The fluorescence signal will therefor not be as strong. The downstream effect will be that the fluorescence signal will differ from the synchronous signal of the other nucleotides for the sequencing. Several of these events simultaneously can result in a poor fluorescence signal, thus resulting in worse sequence quality at the later positions within the sequence.
+Poor reads without trimming could affect how well the reads map onto our assembled genome, since the nucleotides at the end of the sequence have a higher probability of being wrong. Trimming reads also have an impact on subsequent analyses, as previously discussed.
+
+https://www.ecseq.com/support/ngs/why-does-the-sequence-quality-decrease-over-the-read-in-illumina
 
 
-# Mapping 
+# 7_Trimmomatic: Trimming
+### -  How many reads have been discarded after trimming? 
+<img width="1425" alt="Screen Shot 2022-05-12 at 8 45 44 PM" src="https://user-images.githubusercontent.com/83953136/168147060-e7703363-af75-4e38-9415-cb144148e544.png">
+From the slurm file, we can see that the Trimmomatic software very rarely dropped an entire paired end read (Less than 0.5% of the time). However, some reads fared better than others. The sequencing reads in ERR2036632_1 much fewer reads that were both forward and reverse reads were not removed.
+
+### -  How can this affect your future analyses and results? 
+The purpose of trimming reads is to remove adapter sequences and base pairs where the quality is so low that it cannot be relied upon as a reliable base pair. How trimming effects downstream analyses and results is not entirely clear. However, in general trimming reduces the number of reads, which can in turn effect the quantification of reads counts during mapping for example. This could change what genes appear to be expressed more or less often in a given environment. Research shows that trimming does result in more mappable reads, which makes sense given that low quality bases that could affect mapping are removed.
+
+https://www.basepairtech.com/blog/trimming-for-rna-seq-data/
+
+### -  How is the quality of your data after trimming? 
+We can see the several improvements in the data quality after trimming, as seen in the improvements of the pre-trimmed and post-trimmed FASTQC files. Two examples are the following
+1. Adapter content
+Below are two plots which show the cumulative fraction of reads where where the sequence library adapter sequence is identified at the indicated base position (for sample ERR2036629_1). 
+Before trimming we can see an increase in this the fraction of adapter sequence in reads, which is probably due to the fact that this is RNA-seq data and the sequence reads through to the adapter at the 3’ end of the read. 
+![C8E9218A-4028-4A88-84E1-EA214D7E3C00](https://user-images.githubusercontent.com/83953136/168154284-ea4919b2-c8fd-4c10-9525-cb98aff23b71.jpeg)
+After trimming, we see that no adapter sequences can be found in our reads.
+![9B79FA25-6744-4D7E-9BD1-E3B54F577617](https://user-images.githubusercontent.com/83953136/168154381-8609d989-ea81-46f7-a3a1-a4e299a9c533.jpeg)
+
+2. Per base sequence quality
+This metric is a box-and-whisker plot. Each box and whisker is a quality scoring statistic in which an average quality score is given for each position along all the reads in the file. The yellow box represents the inner-quartile range for 25th to 75th percentile, the upper and lower whiskers represent the 10th and 90th percentile scores while the blue line represents the mean score.
+ 
+
+Before trimming, we can see that per base quality is quite low for the later positions in the sequences. These are positions in reads that are candidates for being trimmed.
+![250F19C5-96E3-4736-9FAD-66A249FC2574](https://user-images.githubusercontent.com/83953136/168157032-2cd935c6-739b-4c74-b352-5d3140848903.jpeg)
+
+After trimming, we can see that both the average base quality, 25th to 75th percentile and 10th and 90th percentiles are almost all above the quality score threshold of 20.
+
+![9DA9CEDC-2AFC-41AF-90EB-4983B42FA0C1](https://user-images.githubusercontent.com/83953136/168157310-9cc777be-ffab-4468-bb32-327ead905ad3.jpeg)
+
+
+Source: https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/
+### -  What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+When we use trimmomatic, there are certain paramaeters that we can define that is supposed to help improve the quality of the trimmed reads.
+
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10: A fasta file (TrueSeq3-PE.fa) is given with the sequence of adapters to be removed.
+LEADING: Removes all bases with low quality (specified by number following LEADING) or N bases at the beginning of the sequence. 
+TRAILING: Similar to sequence, except removing all low quality or N bases at the end of a read.
+SLIDINGWINDOW: For the example SLIDINGWINDOW:4:15, a sliding window is used to scan a 4 base window. If the quality of the score is below a certain threshold (say 15), base is removed.  
+http://www.usadellab.org/cms/?page=trimmomatic
+
+
+# 9_BWA: Mapping 
 To think about: 
 ### -  What percentage of your reads map back to your contigs? Why do you think that is? 
 If I average the percentage of reads mapped onto my assembled genome, it is around 90%. 
@@ -226,11 +230,11 @@ ERR2036629      | ERR2036630   | ERR2036631
 |![400E7827-B115-4035-9A42-F0E94AF70094_4_5005_c](https://user-images.githubusercontent.com/83953136/168431841-5547ede6-6d63-40cc-b5d8-8e0a6c695cb7.jpeg)|![5B3EDCA8-15ED-4E1A-A599-B894E861F9F4_4_5005_c](https://user-images.githubusercontent.com/83953136/168431831-9b8e5bc5-6418-44ca-aba3-e341f2ee4481.jpeg)|![79184D27-4EFC-483C-A11C-F6B073E78A42_4_5005_c](https://user-images.githubusercontent.com/83953136/168431813-e1cdc81d-4d86-4775-81cb-77065efab51b.jpeg)
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
 
-# HTSeq
+# 10_HTSeq
 ### How many counts would indicate that a gene is expressed?
 As long as a single count is present, the gene has expressed. There is no threshold on counts where a gene is considered to be expression. Essential genes can produce low transcript and still be considered essential. Count quantity does not necessarily determine the transcripts importance to survival. 
 
-# Expression Analyses 
+# 10.5_Expression Analyses 
 To think about: 
 ### -  If your expression results differ from those in the published article, why could it be? 
 Below is my plotMA graph of my HTSeq output, which provides an overview of the expression data. 
@@ -266,6 +270,3 @@ Although five out of the six proteins were hypothetical proteins, the gene with 
 
 https://en.wikipedia.org/wiki/Efflux_(microbiology)
 https://www.uniprot.org/uniprot/P38054
-
-
-### Discussion and Conclusion
