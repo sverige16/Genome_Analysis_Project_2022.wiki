@@ -139,16 +139,17 @@ Like with many of the methods that we use within this field, what measure we use
 http://quast.sourceforge.net/docs/manual.html 
 
 ### -  How does your assembly compare with the reference assembly? What can have caused the differences? 
-My assembly would be considered compared to the public one. 
+Below is the output of some of the basic statistics created by Quast. My total assembly length is longer than the total length of the reference genome assembly. In addition, one of my contigs is longer than the total reference genome. The GC content of both genome assemblies are quite similar
+
 My Genome Assembly            |  Reference Genome Assembly
 :-------------------------:|:-------------------------:
 ![6BED8C2C-3D83-4B84-8351-942E9BE4D08B_4_5005_c](https://user-images.githubusercontent.com/83953136/168417947-1f976e13-b314-457e-b52e-9aba4ac038ce.jpeg) | ![2DC46422-7846-415C-8815-F2CB73E6919D](https://user-images.githubusercontent.com/83953136/168417954-4487d487-bc45-4a7d-8da3-5248d8c92f69.jpeg)
 
+There are a couple of explanations why these differences exist. Christel et. al performed a manual curation of the assembled genome, including the removal of a second contig due to low coverage depth and absence of typical plasmid genes. In addition, different assemblers have different algorithms for performing this assembly. It is highly likely that they used another genome assembler (not Canu), which could explain the difference in results.
 
-### -  Why do you think your assembly is better/worse than the public one? 
+### -  Why do you think your assembly is better/worse than the public one? Is this expected? 
 
-
-### -  Is this expected? 
+It is hard to . However, removing superflous information using biological knowledge through manual curation will improve the quality of the genome in downstream analysis. This is especially true if the manual curation is done by experts within genome assembly and microbiolgy. Downstream analysis that could be most affected by this is the mapping step. If for example RNA-seq reads map onto a contig that is not part of the genome, this will affect the conclusions we can draw from our expression analysis.
 
 ### -  Does that mean your assembly is bad? Why? 
 
