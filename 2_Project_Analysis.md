@@ -218,16 +218,21 @@ Reference: http://www.usadellab.org/cms/?page=trimmomatic
 I have at this point an assembled genome, gene annotations for the genome and expression transcripts from _L.ferriphilum_ from two different environmental conditions. In order to see which genes express more or less in these different environmental conditions, I first had to map the expression reads back onto the my assembled genome using the mapping software BWA.
 
 ### -  What percentage of your reads map back to your contigs? Why do you think that is? 
-If I average the percentage of reads mapped onto my assembled genome, it is around 90%. 
+If I average the percentage of reads mapped onto my assembled genome, it is around 90%. This is on the higher end of what one would consider to be 
 ![B45C810B-B794-4BC7-9774-8CFD7D0A7AF6_4_5005_c](https://user-images.githubusercontent.com/83953136/168435437-7f0803e4-2cf4-49e5-bb00-3b5510dc0c5a.jpeg)
 
+This could be partly due to read quality and trimming done. As previously stated, trimming RNA does tend to increase the percentage of mapped reads. However, since the Illumina raw reads were of quite high quality in general, it doesn't surprise me that we also have a high mapping percentage. 
 
+Reference: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4728800/
 ### -  What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
 
-As mentioned previously, eukaryotic
+One potential issue is DNA contamination. When RNA is isolated and DNA is removed using DNAse, sometimes not all of the DNA is removed. When RNA is reverse transcribed to cDNA, this leftover DNA will contaminate the cDNA. This results in reads that won't map, or that do not map but do not actually come from expression (a form of false signal). Another potential problem is that RNA tends to degrade quite quickly. This lowers the quality of the reads, making sequencing more difficult if not impossible. This is partly why we trim the reads, to remove low quality base pairs. Additionally fishing out the mRNA from all RNA transcripts. Finally, although Illumina does have a high accuracy in general, sequencing technologies can introduce errors into the sequences that make mapping a read to the genome less likely.
+
+As mentioned previously in the difficulties of annotating eukaryotic genomes, eukaryotic mapping is similarly difficult due to splicing. Below is a figure that shows two possible situations of how reads would be mapped back onto a eukaryotic genome. If the read is found entirely within the boundaries of exon, then the read can simply be mapped on. This would be a similar level of difficulty to mapping onto a prokaryotic genome. However, because of splicing, reads could also span over several exons, with intron sequences in between. It is very difficult to develop a software tool to identify these intron gaps and how many gaps there are for a single read that is both correct and computationally efficient.
 
 ![032DB493-9BB7-4D6D-9E05-21CC17C53B69_4_5005_c](https://user-images.githubusercontent.com/83953136/168441991-ea8cc641-c267-443e-8d48-e28fd32a2b86.jpeg)
 
+Reference: Lecture by Elina Immolina
 
 ### -  Do you see big differences between replicates? 
 The table below show the results of bamtools stats for the three replicates for the bacteria in the continuous culture.
