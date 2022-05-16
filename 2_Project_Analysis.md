@@ -218,7 +218,8 @@ Reference: http://www.usadellab.org/cms/?page=trimmomatic
 I have at this point an assembled genome, gene annotations for the genome and expression transcripts from _L.ferriphilum_ from two different environmental conditions. In order to see which genes express more or less in these different environmental conditions, I first had to map the expression reads back onto the my assembled genome using the mapping software BWA.
 
 ### -  What percentage of your reads map back to your contigs? Why do you think that is? 
-If I average the percentage of reads mapped onto my assembled genome, it is around 90%. This is on the higher end of what one would consider to be 
+If I average the percentage of reads mapped onto my assembled genome, it is around 90%. This is on the higher end of what one would consider to be good.
+
 ![B45C810B-B794-4BC7-9774-8CFD7D0A7AF6_4_5005_c](https://user-images.githubusercontent.com/83953136/168435437-7f0803e4-2cf4-49e5-bb00-3b5510dc0c5a.jpeg)
 
 This could be partly due to read quality and trimming done. As previously stated, trimming RNA does tend to increase the percentage of mapped reads. However, since the Illumina raw reads were of quite high quality in general, it doesn't surprise me that we also have a high mapping percentage. 
