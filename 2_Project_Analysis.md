@@ -198,7 +198,7 @@ This metric is a box-and-whisker plot. Each box and whisker is a quality scoring
 Before trimming, we can see that per base quality is quite low for the later positions in the sequences. These are positions in reads that are candidates for being trimmed.
 ![250F19C5-96E3-4736-9FAD-66A249FC2574](https://user-images.githubusercontent.com/83953136/168157032-2cd935c6-739b-4c74-b352-5d3140848903.jpeg)
 
-After trimming, we can see that both the average base quality, 25th to 75th percentile and 10th and 90th percentiles are almost all above the quality score threshold of 20.
+After trimming, I could see that both the average base quality, 25th to 75th percentile and 10th and 90th percentiles are almost all above the quality score threshold of 20.
 
 ![9DA9CEDC-2AFC-41AF-90EB-4983B42FA0C1](https://user-images.githubusercontent.com/83953136/168157310-9cc777be-ffab-4468-bb32-327ead905ad3.jpeg)
 
@@ -243,12 +243,15 @@ ERR2036629      | ERR2036630   | ERR2036631
 
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
 
-# 10_HTSeq
+# 10_HTSeq: Expression Analysis
+Once the reads are mapped onto the genome, the number of reads expressed mapped onto an identifiable gene on the assembled genome was counted using HTSeq. This was important primarily for the next step in my pipeline, where I compared count levels of the same genes between the two biomining lifestyles that the authors in _Christel et. al_ were investigating, one in a mineral culture of chalcopyrite, one in a continuous solution.
+
 ### How many counts would indicate that a gene is expressed?
 As long as a single count is present, the gene has expressed. There is no threshold on counts where a gene is considered to be expression. Essential genes can produce low transcript and still be considered essential. Count quantity does not necessarily determine the transcripts importance to survival. 
 
-# 10.5_Expression Analyses 
-To think about: 
+# 10.5_DESeq: Expression Analyses
+DESeq is a package within Bioconductor available in R. It can take HTSeq data and transform it into a format that makes it easier to do more in-depth analysis on. I used to look at up and down regulated genes between the different culture conditions, both visually and by searching for minimum and maximum values in the resulting log2 fold table.
+
 ### -  If your expression results differ from those in the published article, why could it be? 
 Below is my plotMA graph of my HTSeq output, which provides an overview of the expression data. 
 My Genome Assembly         |
@@ -263,13 +266,13 @@ Compared to published article, I get no significant results. These significant r
 The p-value will determines the number of genes that will have significant changes in differential expression. Thus, if we increase the p-value from 0.05 to 0.10, more genes will be considered to have significant differential expression, since we are lowering the threshold of acceptable certainty.
 
 ### -  Do you need a normalization step? What would you normalize against? Does DESeq do it? 
-No normalization step is needed before using DESeq. DESeq as part of its workflow a normalization step . In general, there are three factors why it is standard practice to normalize reads. The first is read gene length. The longer a read is, the more reads will be mapped onto a gene, even if the expression levels are the same. The second is sequencing depth. Higher sequencing depth can make it a appear that one sample has double the amount of expression compared to another, but this is because we have double the sequencing depth. The third is RNA composition. Some genes such rRNA genes can be very highly expressed. When dividing by the total read count, this can cause other genes to be less expressed, even though these genes have a similar expression pattern to sample without the production of RNA genes.
+No normalization step is needed before using DESeq. DESeq as part of its workflow a normalization step. In general, there are three factors why it is standard practice to normalize reads. The first is read gene length. The longer a read is, the more reads will be mapped onto a gene, even if the expression levels are the same. The second is sequencing depth. Higher sequencing depth can make it a appear that one sample has double the amount of expression compared to another, but this is because we have double the sequencing depth. The third is RNA composition. Some genes such rRNA genes can be very highly expressed. When dividing by the total read count, this can cause other genes to be less expressed, even though these genes have a similar expression pattern to sample without the production of RNA genes.
 
 DESeq takes in non-normalized HTSeq count data and creates factors that can normalize the data if need be. If somebody uses a function to perform an analysis that requires normalization, DESeq applies these factors automatically.
 
-https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html
+Reference: https://hbctraining.github.io/DGE_workshop/lessons/02_DGE_count_normalization.html
 
-In order to investigate whether the proteins that showed changes in expression made sense based in the annotations hits I got via Prokka, I extracted the three genes that showed the biggest positive and negative Log2Fold changes after running DESeq2. The results of this can be seen in the table below.
+In order to investigate whether genes that showed differences in expression made sense based in the annotations hits I got via Prokka, I extracted the three genes that showed the biggest positive and negative Log2Fold changes after running DESeq2. The results of this can be seen in the table below.
 | Putative Gene Name      | Log2Fold Change    |Annotation        |
 |-------------------------|--------------------|------------------|
 |JKPEAFBB_01772|5.01|Cation efflux system protein CusA|
@@ -279,7 +282,8 @@ In order to investigate whether the proteins that showed changes in expression m
 |JKPEAFBB_00009|-2.12|hypothetical protein|
 |JKPEAFBB_01975|-1.66|hypothetical protein|
 
-Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change was an annotated protein sequence CusA. CusA is a sequence found in _E.coli_ which according to Uniprot is "part of a cation efflux system that mediates resistance to copper and silver." A efflux system is a form of active transport that pumps unwanted substances, including heavy metals, antibiotics or ions, from cell. CusA is part of a larger system that plays in important role in building up copper tolerance during both anaerobic and aerobic growth.
+Although five out of the six proteins were hypothetical proteins, the gene with the most positive log2 Fold change (5 fold increase) was an annotated protein sequence CusA. CusA is a sequence found in _E.coli_ which according to Uniprot is "part of a cation efflux system that mediates resistance to copper and silver." A efflux system is a form of active transport that pumps unwanted substances, including heavy metals, antibiotics or ions, from cell. CusA is part of a larger system that plays in important role in building up copper tolerance during both anaerobic and aerobic growth.
 
-https://en.wikipedia.org/wiki/Efflux_(microbiology)
-https://www.uniprot.org/uniprot/P38054
+This agrees with what was found in _Christel et. al_. Growth on minerals tends to come with increased toxicity due to the freeing of heavy metals. To counteract this, genes tied to removing metal resistance genes are known to be uppregulated. In this specific species, these genes are related to copper resistance systems, since chalcopyrite is a copper iron sulfide mineral.
+
+References: https://en.wikipedia.org/wiki/Efflux_(microbiology), https://www.uniprot.org/uniprot/P38054
