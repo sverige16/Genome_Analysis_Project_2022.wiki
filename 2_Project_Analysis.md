@@ -90,11 +90,11 @@ No, not necessarily. Some common characteristics of a bad genome assembly would 
 
 
 # 3_Prokka: Annotation
-In order to determine the function of the genes cause the differential expression
+In order to determine the function of the genes in the _L.ferriphium_ genes, Prokka, a prokaryotic genome annotation software, was used. 
 ### -  What types of features are detected by the software? Which ones are more reliable a priori? 
 Prokka uses several different feature prediction tools in tandem to identify genomic features within the contigs. Prokka uses the following annotation tools Prodigal, RNAmmer, Aragorn, SignalP and Infernal to predict Coding Sequences, Ribosomal RNA Genes, transfer RNA genes, Signal Leader Peptides, and non coding RNA regions respectively.
 
-Genome annotation using Prokka works in a two step process. First, the above feature prediction tools identify the coordinates where putatives genes are found. Second, the gene is blasted against databases with known sequences and function. The sequence + annotation with the most significant match is then transferred back to the genome. Prokka does the second step by starting with databases that have been manually curated and therefor have the highest quality before step by step using larger and less curated databases.
+Genome annotation using Prokka works in a two step process. First, the above feature prediction tools identify the coordinates where putative genes are found. Second, the gene is blasted against databases with known sequences and function. The sequence + annotation with the most significant match is then transferred back to my genome. Prokka does the second step by starting with databases that have been manually curated and therefor have the highest quality before step by step using larger and less curated databases.
 
 
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
@@ -116,33 +116,35 @@ As opposed to prokaryotes where gene prediction means protein prediction, eukary
 
 From this figure, it becomes obvious the difficulties that arise from alternative splicing. Finding exons does not mean we have found a putative protein, and different combinations of splicing exons together results in different proteins, if these exons are even included at all. In addition, splicing signal from acceptor and donor sites are variable. Eukaryotes are also harder to predict based on predictions because exons in eukaryotes tend to be shorter than those found in prokaryotes. Thus predicting functional annotation for eukaryotes is significantly in comparison to prokaryotes.
 
-Annotation Lecture by Lisa Klaason
+Reference: Annotation Lecture by Lisa Klaason
 
 ### -  How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem? 
-During the second step of genome annotation using Prokka, gene sequences from the genome assembly are blasted against databases with various degrees of curation. Genes annotated as 'hypothetical proteins' are those proteins in which no matches could be found given a certain threshold.By usinag the following command, the number of genes labels as 'hypothetical protein' was found be 1407.
+During the second step of genome annotation using Prokka, gene sequences from the genome assembly are blasted against databases with various degrees of curation. Genes annotated as 'hypothetical proteins' are those proteins in which no matches could be found given a certain threshold. By using the following command, the number of genes labels as 'hypothetical protein' was found be 1407.
   
        awk '/hypothetical/{++c}END{print c}' Prokka_file
 
-Generally, the expected percentage of 'hypothetical proteins' would be lower. However, we are assembling a genome that hasn't been well described before compared to other model organism like _E.coli_. Therefor, many of these hypothetical genes may not have been characterized and thus won't be found in curated databases that I blasted against. A possible solution that could improve this would be create my own database of genomes of related species and blast it also against these sequences. This would at increase the certainty that some of these 'hypothetical proteins' are CDS and not mistakes by Prokka.
+Generally, the expected percentage of 'hypothetical proteins' would be lower. However, I am assembling a genome that hasn't been well described before compared to other model organism like _E.coli_. Therefor, many of these hypothetical genes may not have been characterized and thus won't be found in curated databases that I blasted against. A possible solution that could improve this would be create my own database of genomes of related species and blast it also against these sequences. This would at increase the certainty that some of these 'hypothetical proteins' are CDS and not mistakes by Prokka.
 
 Reference: https://academic.oup.com/bioinformatics/article/30/14/2068/2390517
 
 ### -  How can you evaluate the quality of the obtained functional annotation? 
-We can compare it to a reference genome, like the Christel. et.al or other completed genomes, to see if my results and the results of others are similar. For example, the number of hypothetical proteins that Christel. et. al was 1159, which is similar in number to the amount of 'hypothetical proteins' I had. I could also manually curate the annotations by going through all of the hits and checking to see if the match is reasonable. For example, if a sequence matched to a protein in the database that was uniquely eukaryotic in function, than this would be removed from list of annotated genes.
+We can compare it to a reference genome, like the _Christel. et.al_ or other completed genomes, to see if my results and the results of others are similar. For example, the number of hypothetical proteins that Christel. et. al was 1159, which is similar in number to the amount of 'hypothetical proteins' I had. I could also manually curate the annotations by going through all of the hits and checking to see if the match is reasonable. For example, if a sequence matched to a protein in the database that was uniquely eukaryotic in function, than this would be removed from list of annotated genes.
 
 # 4_5_Blastn and Visualization of the genomes using Artemis Comparison Tool (ACT)
-Below is the alignment visualization of my assembled genome (at the top) with an already complete genome (with RefSeq accession number NZ_CP007243.1) (at the bottom). The red lines/regions represent matches, blue lines/regions represent inversions. White patches represent areas in the genome where no matches can be found.
+Using Blastn, I created an output file that could identify sequences with high similarity between my assembled genome and an already completed genome found in the RefSeq database. ACT is a visualization tool that allows the user to analyze areas of similarities and differences between two or more aligned sequences. In my case, it was partly used as a sanity check to make sure that my assembled genome was similar to those already accepted in a scientific journal.
+
+Below is the visualization of a pairwise alignment between my assembled genome (at the top) with an already complete genome (with RefSeq accession number NZ_CP007243.1) (at the bottom). The red lines/regions represent matches, blue lines/regions represent inversions. White patches represent areas in the genome where no matches can be found.
 ![Blast_visualization](https://user-images.githubusercontent.com/83953136/168444442-3fde6ab4-831b-4c69-9243-9ca7ea2dc9d9.png)
 
 In general, large portions of the genomes match well, with preserved synteny. There does exist some small inversions. There exists one part of the sequence that is part of my assembled genome, but not a part of the reference genome (1750000 - 1950000). This would be an area to explore more in depth. As seen in the results from the functional annotation, my assembly has 300+ CDS compared to the reference. This might be an area where many of these extra CDS are located.  Further investigation could be done to understand what characteristics of this sequence makes it included in my assembly, but not the reference.
 ### -  How is the alignment score calculated? 
  The alignment score is calculated by using a substitution matrix like blosum62. For each base pair or amino acid, there exists for a match between the two sequences or a mismatch. If a mismatch occurs, this would be considered a substitution. Substitution happen more or less frequently depending on the base pair or amino acid that these can mismatch to. Likely substitutions have positive values, unlikely ones negative values. The more matches, the higher the score. Unlikely substitutions negatively affect the score. The more positive the score, the better the alignment.
 
-
-https://www.ncbi.nlm.nih.gov/books/NBK1734/
+Reference: https://www.ncbi.nlm.nih.gov/books/NBK1734/
 
 # 6_8_FastQC: Read Quality
-To think about: 
+When analyzing expression levels, I was provided Illumina raw reads from the experimental samples used to in _Christel et. al_. To assess read quality, I used the FastQC to analyze read quality before and after trimming the reads (using Trimmomatic) to improve this quality. The goal of using FastQC is to make sure that the quality of the reads is high enough that it won't significantly the downstream analyses of mapping and differential expression analysis.
+
 ###   -  What is the structure of a FASTQ file? 
  Generally has a uniform structure with four lines per sequence
 *  Line 1: begins with '@' symbol, followed by sequence ID and perhaps a description
@@ -150,7 +152,7 @@ To think about:
 *  Line 3: begins with '+' symbol, may have sequence ID and description again
 *  Line 4: Provides the quality score values from the sequence in line 2. 
 
-https://en.wikipedia.org/wiki/FASTQ_format
+Reference: https://en.wikipedia.org/wiki/FASTQ_format
 ###   -  How is the quality of the data stored in the FASTQ files? How are paired reads identified? 
 Quality score values are represented by ASCII characters. A higher score means a higher quality base pair. The following string are all of the ASCII characters ordered from left to right in increasing quality:
   !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~ 
@@ -161,10 +163,10 @@ Paired reads are identified by the fact that we have two FASTQ files with the sa
 In general, the quality of the raw reads is quite good. Quality becomes at the ends of the reads, which is standard for Illumina sequencing, but this quality decrease below our acceptable quality threshold of Q = 20 happens at lower rate of sequence. 
 We can also use the number of reads completely dropped after trimming as a measurement of how bad the raw RNA-seq data was from the beginning. For all samples, the percentage of both reads being dropped was less than 0.5%, which is quite good.
 
-https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html
+Reference: https://support.illumina.com/bulletins/2016/04/fastq-files-explained.html
 
 ###   -  What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses? 
-Achieving high sequence reads from RNA-seq data is challenging for several reasons. RNA degrades rapidly compared to DNA, which lowers the sequence quality and can result in less reads for RNA count quantification. It can also affect what biological conclusions we can draw about expression levels, especially if degradation is not uniform across all transcripts. There are also technical reasons that could generate the issues we observe in the data. The phenomenon of phasing in Illumina sequencing, when the blocker is not correctly removed after signal detection, is the reason why we see decreasing sequence quality over time. Since a new nucleotide cannot bind to this DNA fragment, the old nucleotide is detected one more time. The fluorescence signal will therefor not be as strong. The downstream effect will be that the fluorescence signal will differ from the synchronous signal of the other nucleotides for the sequencing. Several of these events simultaneously can result in a poor fluorescence signal, thus resulting in worse sequence quality at the later positions within the sequence.
+Achieving high sequence reads from RNA-seq data is challenging for several reasons. RNA degrades rapidly compared to DNA, which lowers the sequence quality and can result in less reads for RNA count quantification. It can also affect what biological conclusions I can draw about expression levels, especially if degradation is not uniform across all transcripts. There are also technical reasons that could generate the issues I observe in the data. The phenomenon of phasing in Illumina sequencing, when the blocker is not correctly removed after signal detection, is the reason why we see decreasing sequence quality over time. Since a new nucleotide cannot bind to this DNA fragment, the old nucleotide is detected one more time. The fluorescence signal will therefor not be as strong. The downstream effect will be that the fluorescence signal will differ from the synchronous signal of the other nucleotides for the sequencing. Several of these events simultaneously can result in a poor fluorescence signal, thus resulting in worse sequence quality at the later positions within the sequence.
 Poor reads without trimming could affect how well the reads map onto our assembled genome, since the nucleotides at the end of the sequence have a higher probability of being wrong. Trimming reads also have an impact on subsequent analyses, as previously discussed.
 
 https://www.ecseq.com/support/ngs/why-does-the-sequence-quality-decrease-over-the-read-in-illumina
@@ -178,7 +180,7 @@ From the slurm file, we can see that the Trimmomatic software very rarely droppe
 ### -  How can this affect your future analyses and results? 
 The purpose of trimming reads is to remove adapter sequences and base pairs where the quality is so low that it cannot be relied upon as a reliable base pair. How trimming effects downstream analyses and results is not entirely clear. However, in general trimming reduces the number of reads, which can in turn effect the quantification of reads counts during mapping for example. This could change what genes appear to be expressed more or less often in a given environment. Research shows that trimming does result in more mappable reads, which makes sense given that low quality bases that could affect mapping are removed.
 
-https://www.basepairtech.com/blog/trimming-for-rna-seq-data/
+Reference: https://www.basepairtech.com/blog/trimming-for-rna-seq-data/
 
 ### -  How is the quality of your data after trimming? 
 We can see the several improvements in the data quality after trimming, as seen in the improvements of the pre-trimmed and post-trimmed FASTQC files. Two examples are the following
@@ -201,24 +203,28 @@ After trimming, we can see that both the average base quality, 25th to 75th perc
 ![9DA9CEDC-2AFC-41AF-90EB-4983B42FA0C1](https://user-images.githubusercontent.com/83953136/168157310-9cc777be-ffab-4468-bb32-327ead905ad3.jpeg)
 
 
-Source: https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/
+Reference: https://rtsf.natsci.msu.edu/genomics/tech-notes/fastqc-tutorial-and-faq/
 ### -  What do the LEADING, TRAILING and SLIDINGWINDOW options do?
-When we use trimmomatic, there are certain paramaeters that we can define that is supposed to help improve the quality of the trimmed reads.
+When we use trimmomatic, there are certain parameters that we can define that is supposed to help improve the quality of the trimmed reads.
 
 ILLUMINACLIP:TruSeq3-PE.fa:2:30:10: A fasta file (TrueSeq3-PE.fa) is given with the sequence of adapters to be removed.
 LEADING: Removes all bases with low quality (specified by number following LEADING) or N bases at the beginning of the sequence. 
 TRAILING: Similar to sequence, except removing all low quality or N bases at the end of a read.
 SLIDINGWINDOW: For the example SLIDINGWINDOW:4:15, a sliding window is used to scan a 4 base window. If the quality of the score is below a certain threshold (say 15), base is removed.  
-http://www.usadellab.org/cms/?page=trimmomatic
 
+Reference: http://www.usadellab.org/cms/?page=trimmomatic
 
 # 9_BWA: Mapping 
-To think about: 
+I have at this point an assembled genome, gene annotations for the genome and expression transcripts from _L.ferriphilum_ from two different environmental conditions. In order to see which genes express more or less in these different environmental conditions, I first had to map the expression reads back onto the my assembled genome using the mapping software BWA.
+
 ### -  What percentage of your reads map back to your contigs? Why do you think that is? 
 If I average the percentage of reads mapped onto my assembled genome, it is around 90%. 
 ![B45C810B-B794-4BC7-9774-8CFD7D0A7AF6_4_5005_c](https://user-images.githubusercontent.com/83953136/168435437-7f0803e4-2cf4-49e5-bb00-3b5510dc0c5a.jpeg)
 
+
 ### -  What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects? 
+
+As mentioned previously, eukaryotic
 
 ![032DB493-9BB7-4D6D-9E05-21CC17C53B69_4_5005_c](https://user-images.githubusercontent.com/83953136/168441991-ea8cc641-c267-443e-8d48-e28fd32a2b86.jpeg)
 
@@ -228,6 +234,7 @@ The table below show the results of bamtools stats for the three replicates for 
 ERR2036629      | ERR2036630   | ERR2036631   
 :-------------------------:|:-------------------------:|:---------------------:
 |![400E7827-B115-4035-9A42-F0E94AF70094_4_5005_c](https://user-images.githubusercontent.com/83953136/168431841-5547ede6-6d63-40cc-b5d8-8e0a6c695cb7.jpeg)|![5B3EDCA8-15ED-4E1A-A599-B894E861F9F4_4_5005_c](https://user-images.githubusercontent.com/83953136/168431831-9b8e5bc5-6418-44ca-aba3-e341f2ee4481.jpeg)|![79184D27-4EFC-483C-A11C-F6B073E78A42_4_5005_c](https://user-images.githubusercontent.com/83953136/168431813-e1cdc81d-4d86-4775-81cb-77065efab51b.jpeg)
+
 The first two replicates have very similar statistics in regards to mapped reads, with a percentage of mapped reads above 99%. However, the third replicate has much lower mapped reads around 70%. Variation does therefore exist.
 
 # 10_HTSeq
